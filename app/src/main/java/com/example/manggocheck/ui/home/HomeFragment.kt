@@ -46,11 +46,11 @@ class HomeFragment : Fragment() {
             )
         }
 
-        binding.cardAbout.setOnClickListener {
-            findNavController().navigate(
-                R.id.action_home_to_about
-            )
-        }
+//        binding.cardAbout.setOnClickListener {
+//            findNavController().navigate(
+//                R.id.action_home_to_about
+//            )
+//        }
     }
 
     override fun onDestroyView() {

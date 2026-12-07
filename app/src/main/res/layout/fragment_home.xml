@@ -64,7 +64,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="☘ Daftar Gejala"
+                    android:text="☘ Daftar Penyakit"
                     android:textSize="18sp"
                     android:textStyle="bold" />
 
@@ -72,7 +72,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="6dp"
-                    android:text="Lihat daftar gejala penyakit pada daun mangga."
+                    android:text="Lihat daftar penyakit pada tanaman mangga."
                     android:textSize="14sp" />
 
             </LinearLayout>

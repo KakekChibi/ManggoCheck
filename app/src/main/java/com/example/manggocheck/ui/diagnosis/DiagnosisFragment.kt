@@ -1,6 +1,24 @@
-package com.example.manggocheck.ui.diagnosis;
+package com.example.manggocheck.ui.diagnosis
 
-import androidx.fragment.app.Fragment;
+import android.os.Bundle
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import androidx.fragment.app.Fragment
+import com.example.manggocheck.R
 
-public class DiagnosisFragment extends Fragment {
+class DiagnosisFragment : Fragment() {
+
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View? {
+
+        return inflater.inflate(
+            R.layout.fragment_diagnosis,
+            container,
+            false
+        )
+    }
 }

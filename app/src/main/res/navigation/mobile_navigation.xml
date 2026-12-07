@@ -20,9 +20,9 @@
                 android:id="@+id/action_home_to_diagnosis"
                 app:destination="@id/navigation_diagnosis" />
 
-            <action
-                android:id="@+id/action_home_to_about"
-                app:destination="@id/navigation_about" />
+<!--            <action-->
+<!--                android:id="@+id/action_home_to_about"-->
+<!--                app:destination="@id/navigation_about" />-->
 
         </fragment>
 
@@ -42,7 +42,7 @@
         <fragment
             android:id="@+id/navigation_symptoms"
             android:name="com.example.manggocheck.ui.symptoms.SymptomsFragment"
-            android:label="Daftar Gejala"
+            android:label="Daftar Pemyakit"
             tools:layout="@layout/fragment_symptoms" />
 
         <fragment
@@ -51,10 +51,23 @@
             android:label="Diagnosa Gejala"
             tools:layout="@layout/fragment_diagnosis" />
 
-        <fragment
-            android:id="@+id/navigation_about"
-            android:name="com.example.manggocheck.ui.about.AboutFragment"
-            android:label="Tentang Aplikasi"
-            tools:layout="@layout/fragment_about" />
+<!--        <fragment-->
+<!--            android:id="@+id/navigation_about"-->
+<!--            android:name="com.example.manggocheck.ui.about.AboutFragment"-->
+<!--            android:label="Tentang Aplikasi"-->
+<!--            tools:layout="@layout/fragment_about" />-->
+
+
+    <fragment
+        android:id="@+id/navigation_diagnosis_detail"
+        android:name="com.example.manggocheck.ui.diagnosis.DiagnosisFragment"
+        android:label="Detail Penyakit"
+        tools:layout="@layout/fragment_diagnosis_detail">
+
+        <argument
+            android:name="diseaseName"
+            app:argType="string" />
+
+    </fragment>
 
     </navigation>

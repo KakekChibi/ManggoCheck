@@ -1,6 +1,4 @@
-package com.example.manggocheck.ui.about;
+package com.example.manggocheck.ui.about
 
-import androidx.fragment.app.Fragment;
-
-public class AboutFragment extends Fragment {
+class AboutFragment {
 }
