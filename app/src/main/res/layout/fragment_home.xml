@@ -64,7 +64,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="☘ Daftar Penyakit"
+                    android:text="☘ Daftar Gejala"
                     android:textSize="18sp"
                     android:textStyle="bold" />
 

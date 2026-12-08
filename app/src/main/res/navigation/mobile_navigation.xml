@@ -33,16 +33,16 @@
             tools:layout="@layout/fragment_camera" />
 
         <fragment
-            android:id="@+id/navigation_notifications"
-            android:name="com.example.manggocheck.ui.notifications.NotificationsFragment"
+            android:id="@+id/navigation_library"
+            android:name="com.example.manggocheck.ui.library.LibraryFragment"
             android:label="Notifications"
-            tools:layout="@layout/fragment_notifications" />
+            tools:layout="@layout/fragment_library" />
 
         <!-- Submenu Home -->
         <fragment
             android:id="@+id/navigation_symptoms"
             android:name="com.example.manggocheck.ui.symptoms.SymptomsFragment"
-            android:label="Daftar Pemyakit"
+            android:label="Daftar Gejala"
             tools:layout="@layout/fragment_symptoms" />
 
         <fragment
