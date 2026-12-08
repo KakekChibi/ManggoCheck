@@ -30,7 +30,7 @@
 
     <!-- Library menggantikan halaman Notifications dan memakai daftar penyakit yang sudah ada -->
     <fragment
-        android:id="@+id/navigation_notifications"
+        android:id="@+id/navigation_library"
         android:name="com.example.manggocheck.ui.symptoms.SymptomsFragment"
         android:label="Library"
         tools:layout="@layout/fragment_symptoms" />

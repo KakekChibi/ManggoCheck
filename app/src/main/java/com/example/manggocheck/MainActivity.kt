@@ -33,7 +33,7 @@ class MainActivity : AppCompatActivity() {
             setOf(
                 R.id.navigation_home,
                 R.id.navigation_camera,
-                R.id.navigation_notifications
+                R.id.navigation_library
             )
         )
         setupActionBarWithNavController(navController, appBarConfiguration)
