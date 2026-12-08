@@ -72,7 +72,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="6dp"
-                    android:text="Lihat daftar penyakit pada tanaman mangga."
+                    android:text="Kenali berbagai perubahan dan tanda pada daun mangga."
                     android:textSize="14sp" />
 
             </LinearLayout>
