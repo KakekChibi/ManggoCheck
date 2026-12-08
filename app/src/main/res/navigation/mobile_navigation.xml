@@ -13,8 +13,8 @@
         tools:layout="@layout/fragment_home">
 
         <action
-            android:id="@+id/action_home_to_symptoms"
-            app:destination="@id/navigation_symptoms" />
+            android:id="@+id/action_home_to_symptom_list"
+            app:destination="@id/navigation_symptom_list" />
 
         <action
             android:id="@+id/action_home_to_diagnosis"
@@ -28,16 +28,16 @@
         android:label="Camera"
         tools:layout="@layout/fragment_camera" />
 
-    <!-- Library menggantikan halaman Notifications dan memakai daftar penyakit yang sudah ada -->
+    <!-- Library pada Bottom Navigation menampilkan daftar penyakit -->
     <fragment
         android:id="@+id/navigation_library"
         android:name="com.example.manggocheck.ui.symptoms.SymptomsFragment"
         android:label="Library"
         tools:layout="@layout/fragment_symptoms" />
 
-    <!-- Submenu Home -->
+    <!-- Halaman Daftar Gejala yang dibuka dari kartu Home -->
     <fragment
-        android:id="@+id/navigation_symptoms"
+        android:id="@+id/navigation_symptom_list"
         android:name="com.example.manggocheck.ui.symptomlist.SymptomListFragment"
         android:label="Daftar Gejala"
         tools:layout="@layout/fragment_symptom_list" />
