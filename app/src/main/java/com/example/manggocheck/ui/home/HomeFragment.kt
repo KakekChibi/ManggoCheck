@@ -36,7 +36,7 @@ class HomeFragment : Fragment() {
 
         binding.cardSymptoms.setOnClickListener {
             findNavController().navigate(
-                R.id.action_home_to_symptoms
+                R.id.action_home_to_symptom_list
             )
         }
 
