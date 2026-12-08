@@ -38,9 +38,9 @@
     <!-- Submenu Home -->
     <fragment
         android:id="@+id/navigation_symptoms"
-        android:name="com.example.manggocheck.ui.symptoms.SymptomsFragment"
-        android:label="Daftar Penyakit"
-        tools:layout="@layout/fragment_symptoms" />
+        android:name="com.example.manggocheck.ui.symptomlist.SymptomListFragment"
+        android:label="Daftar Gejala"
+        tools:layout="@layout/fragment_symptom_list" />
 
     <fragment
         android:id="@+id/navigation_diagnosis"
