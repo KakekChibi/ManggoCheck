@@ -50,6 +50,18 @@
             android:textColor="?attr/colorOnSurface"
             android:textSize="14sp" />
 
+        <TextView
+            android:id="@+id/text_classification_result"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="#F1F5F1"
+            android:padding="16dp"
+            android:text="Hasil identifikasi akan ditampilkan di sini."
+            android:textColor="?attr/colorOnSurface"
+            android:textSize="15sp"
+            android:lineSpacingExtra="4dp" />
+
         <com.google.android.material.button.MaterialButton
             android:id="@+id/button_take_photo"
             android:layout_width="match_parent"
@@ -60,11 +72,11 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/button_choose_gallery"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:text="Pilih dari Galeri"
-            style="@style/Widget.MaterialComponents.Button.OutlinedButton"/>
+            android:text="Pilih dari Galeri" />
 
     </LinearLayout>
 </ScrollView>
