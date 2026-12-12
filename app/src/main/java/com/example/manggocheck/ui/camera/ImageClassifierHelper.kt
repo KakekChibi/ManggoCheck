@@ -22,32 +22,43 @@ class ImageClassifierHelper(context: Context) : AutoCloseable {
 
     fun classify(bitmap: Bitmap): ClassificationResult {
         val resizedBitmap = Bitmap.createScaledBitmap(bitmap, INPUT_SIZE, INPUT_SIZE, true)
-        val inputBuffer = ByteBuffer
-            .allocateDirect(BATCH_SIZE * INPUT_SIZE * INPUT_SIZE * CHANNELS * FLOAT_BYTES)
-            .order(ByteOrder.nativeOrder())
 
-        for (y in 0 until INPUT_SIZE) {
-            for (x in 0 until INPUT_SIZE) {
-                val pixel = resizedBitmap.getPixel(x, y)
-                inputBuffer.putFloat(Color.red(pixel) / 255.0f)
-                inputBuffer.putFloat(Color.green(pixel) / 255.0f)
-                inputBuffer.putFloat(Color.blue(pixel) / 255.0f)
+        try {
+            val inputBuffer = ByteBuffer
+                .allocateDirect(BATCH_SIZE * INPUT_SIZE * INPUT_SIZE * CHANNELS * FLOAT_BYTES)
+                .order(ByteOrder.nativeOrder())
+
+            for (y in 0 until INPUT_SIZE) {
+                for (x in 0 until INPUT_SIZE) {
+                    val pixel = resizedBitmap.getPixel(x, y)
+                    inputBuffer.putFloat(Color.red(pixel) / 255.0f)
+                    inputBuffer.putFloat(Color.green(pixel) / 255.0f)
+                    inputBuffer.putFloat(Color.blue(pixel) / 255.0f)
+                }
+            }
+            inputBuffer.rewind()
+
+            val output = Array(BATCH_SIZE) { FloatArray(LABELS.size) }
+            interpreter.run(inputBuffer, output)
+
+            val probabilities = output[0]
+            if (probabilities.any { !it.isFinite() }) {
+                throw IllegalStateException("Model menghasilkan nilai prediksi yang tidak valid.")
+            }
+
+            val classIndex = probabilities.indices.maxByOrNull { probabilities[it] }
+                ?: throw IllegalStateException("Model tidak menghasilkan kelas prediksi.")
+
+            return ClassificationResult(
+                classIndex = classIndex,
+                label = LABELS[classIndex],
+                confidence = probabilities[classIndex]
+            )
+        } finally {
+            if (resizedBitmap !== bitmap) {
+                resizedBitmap.recycle()
             }
         }
-        inputBuffer.rewind()
-
-        val output = Array(BATCH_SIZE) { FloatArray(LABELS.size) }
-        interpreter.run(inputBuffer, output)
-
-        val probabilities = output[0]
-        val classIndex = probabilities.indices.maxByOrNull { probabilities[it] }
-            ?: throw IllegalStateException("Model tidak menghasilkan kelas prediksi.")
-
-        return ClassificationResult(
-            classIndex = classIndex,
-            label = LABELS[classIndex],
-            confidence = probabilities[classIndex]
-        )
     }
 
     override fun close() {
