@@ -1,5 +1,6 @@
 package com.example.manggocheck.ui.camera
 
+import android.graphics.BitmapFactory
 import android.net.Uri
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -10,6 +11,8 @@ import androidx.core.content.FileProvider
 import androidx.fragment.app.Fragment
 import com.example.manggocheck.databinding.FragmentCameraBinding
 import java.io.File
+import java.util.Locale
+import java.util.concurrent.Executors
 
 class CameraFragment : Fragment() {
 
@@ -17,7 +20,9 @@ class CameraFragment : Fragment() {
     private val binding get() = _binding!!
 
     private var cameraImageUri: Uri? = null
-    private var selectedImageUri: Uri? = null
+    private var classifierHelper: ImageClassifierHelper? = null
+
+    private val inferenceExecutor = Executors.newSingleThreadExecutor()
 
     private val galleryLauncher =
         registerForActivityResult(ActivityResultContracts.GetContent()) { uri ->
@@ -31,7 +36,7 @@ class CameraFragment : Fragment() {
                     displaySelectedImage(it, "Foto berhasil diambil")
                 }
             } else {
-                binding.textImageStatus.text = "Pengambilan foto dibatalkan"
+                _binding?.textImageStatus?.text = "Pengambilan foto dibatalkan"
             }
         }
 
@@ -83,13 +88,84 @@ class CameraFragment : Fragment() {
     }
 
     private fun displaySelectedImage(uri: Uri, message: String) {
-        selectedImageUri = uri
         binding.imagePreview.setImageURI(uri)
         binding.textImageStatus.text = message
+        binding.textClassificationResult.text = "Sedang mengidentifikasi gambar..."
+        classifyImage(uri)
+    }
+
+    private fun classifyImage(uri: Uri) {
+        val appContext = requireContext().applicationContext
+
+        inferenceExecutor.execute {
+            try {
+                val bitmap = appContext.contentResolver.openInputStream(uri)?.use { stream ->
+                    BitmapFactory.decodeStream(stream)
+                } ?: throw IllegalArgumentException("Gambar tidak dapat dibaca.")
+
+                val result = try {
+                    val helper = classifierHelper
+                        ?: ImageClassifierHelper(appContext).also { classifierHelper = it }
+                    helper.classify(bitmap)
+                } finally {
+                    bitmap.recycle()
+                }
+
+                val confidenceText = String.format(
+                    Locale.getDefault(),
+                    "%.2f%%",
+                    result.confidence * 100f
+                )
+
+                val resultMessage = when {
+                    !result.isMango -> {
+                        "Gambar terdeteksi sebagai ${result.label}. " +
+                            "Gambar tersebut bukan daun mangga. Silakan pilih foto daun mangga."
+                    }
+
+                    result.isHealthyMango -> {
+                        "Hasil identifikasi: DAUN MANGGA SEHAT\n" +
+                            "Keyakinan model: $confidenceText"
+                    }
+
+                    result.isUnhealthyMango -> {
+                        "Hasil identifikasi: DAUN MANGGA TIDAK SEHAT\n" +
+                            "Keyakinan model: $confidenceText\n\n" +
+                            "Daun perlu diperiksa lebih lanjut melalui diagnosis gejala."
+                    }
+
+                    else -> "Model tidak dapat menentukan kelas gambar."
+                }
+
+                activity?.runOnUiThread {
+                    _binding?.let { currentBinding ->
+                        currentBinding.textImageStatus.text = "Identifikasi selesai"
+                        currentBinding.textClassificationResult.text = resultMessage
+                    }
+                }
+            } catch (exception: Exception) {
+                activity?.runOnUiThread {
+                    _binding?.let { currentBinding ->
+                        currentBinding.textImageStatus.text = "Identifikasi gagal"
+                        currentBinding.textClassificationResult.text =
+                            "Terjadi kesalahan saat memproses gambar: ${exception.localizedMessage}"
+                    }
+                }
+            }
+        }
     }
 
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null
+    }
+
+    override fun onDestroy() {
+        inferenceExecutor.execute {
+            classifierHelper?.close()
+            classifierHelper = null
+        }
+        inferenceExecutor.shutdown()
+        super.onDestroy()
     }
 }
