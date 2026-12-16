@@ -15,25 +15,20 @@ class DiagnosisDetailFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+
         val names = arguments?.getStringArrayList("diseaseNames").orEmpty()
-        val codes = arguments?.getStringArrayList("diseaseCodes").orEmpty()
         val descriptions = arguments?.getStringArrayList("diseaseDescriptions").orEmpty()
-        val counts = arguments?.getIntegerArrayList("ruleCounts").orEmpty()
-        val rules = arguments?.getStringArrayList("matchedRules").orEmpty()
         val symptoms = arguments?.getStringArrayList("selectedSymptoms").orEmpty()
 
         view.findViewById<TextView>(R.id.text_diagnosis_summary).text =
-            if (names.size == 1) "Kandidat utama berdasarkan jumlah aturan terpenuhi"
-            else "Hasil seri — semua kandidat dengan skor tertinggi ditampilkan"
+            if (names.size == 1) "Berdasarkan gejala yang Anda pilih, hasil diagnosis menunjukkan:"
+            else "Terdapat beberapa kemungkinan penyakit berdasarkan gejala yang Anda pilih:"
 
         val resultContainer = view.findViewById<LinearLayout>(R.id.layout_disease_results)
         names.forEachIndexed { index, name ->
             val card = TextView(requireContext()).apply {
-                text = "${codes.getOrNull(index).orEmpty()} — $name\n" +
-                    "${descriptions.getOrNull(index).orEmpty()}\n\n" +
-                    "Aturan terpenuhi: ${counts.getOrNull(index) ?: 0}\n" +
-                    "Aturan: ${rules.getOrNull(index).orEmpty()}"
-                textSize = 15f
+                text = name + "\n\n" + descriptions.getOrNull(index).orEmpty()
+                textSize = 16f
                 setTextColor(resources.getColor(android.R.color.black, null))
                 setPadding(20, 20, 20, 20)
                 setBackgroundResource(android.R.drawable.dialog_holo_light_frame)
@@ -45,6 +40,7 @@ class DiagnosisDetailFragment : Fragment() {
             params.bottomMargin = 12
             resultContainer.addView(card, params)
         }
+
         view.findViewById<TextView>(R.id.text_selected_symptoms).text =
             symptoms.joinToString("\n") { "• $it" }
     }
