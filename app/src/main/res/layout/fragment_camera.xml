@@ -63,6 +63,14 @@
             android:lineSpacingExtra="4dp" />
 
         <com.google.android.material.button.MaterialButton
+            android:id="@+id/button_open_diagnosis"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="Lanjutkan ke Diagnosis Gejala"
+            android:visibility="gone" />
+
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/button_take_photo"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -77,6 +85,5 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:text="Pilih dari Galeri" />
-
     </LinearLayout>
 </ScrollView>
