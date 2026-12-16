@@ -9,19 +9,18 @@ import android.view.ViewGroup
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.FileProvider
 import androidx.fragment.app.Fragment
+import androidx.navigation.fragment.findNavController
+import com.example.manggocheck.R
 import com.example.manggocheck.databinding.FragmentCameraBinding
 import java.io.File
 import java.util.Locale
 import java.util.concurrent.Executors
 
 class CameraFragment : Fragment() {
-
     private var _binding: FragmentCameraBinding? = null
     private val binding get() = _binding!!
-
     private var cameraImageUri: Uri? = null
     private var classifierHelper: ImageClassifierHelper? = null
-
     private val inferenceExecutor = Executors.newSingleThreadExecutor()
 
     private val galleryLauncher =
@@ -32,58 +31,40 @@ class CameraFragment : Fragment() {
     private val cameraLauncher =
         registerForActivityResult(ActivityResultContracts.TakePicture()) { success ->
             if (success) {
-                cameraImageUri?.let {
-                    displaySelectedImage(it, "Foto berhasil diambil")
-                }
+                cameraImageUri?.let { displaySelectedImage(it, "Foto berhasil diambil") }
             } else {
                 _binding?.textImageStatus?.text = "Pengambilan foto dibatalkan"
             }
         }
 
-    override fun onCreateView(
-        inflater: LayoutInflater,
-        container: ViewGroup?,
-        savedInstanceState: Bundle?
-    ): View {
+    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         _binding = FragmentCameraBinding.inflate(inflater, container, false)
         return binding.root
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-
-        binding.buttonChooseGallery.setOnClickListener {
-            galleryLauncher.launch("image/*")
+        binding.buttonChooseGallery.setOnClickListener { galleryLauncher.launch("image/*") }
+        binding.buttonTakePhoto.setOnClickListener { openCamera() }
+        binding.buttonOpenDiagnosis.setOnClickListener {
+            findNavController().navigate(R.id.action_camera_to_diagnosis)
         }
-
-        binding.buttonTakePhoto.setOnClickListener {
-            openCamera()
-        }
+        binding.buttonOpenDiagnosis.visibility = View.GONE
     }
 
     private fun openCamera() {
         try {
-            val imagesDirectory = File(requireContext().cacheDir, "camera_images")
-            if (!imagesDirectory.exists()) {
-                imagesDirectory.mkdirs()
-            }
-
-            val imageFile = File.createTempFile(
-                "manggocheck_",
-                ".jpg",
-                imagesDirectory
-            )
-
+            val directory = File(requireContext().cacheDir, "camera_images")
+            if (!directory.exists()) directory.mkdirs()
+            val imageFile = File.createTempFile("manggocheck_", ".jpg", directory)
             cameraImageUri = FileProvider.getUriForFile(
                 requireContext(),
                 "${requireContext().packageName}.fileprovider",
                 imageFile
             )
-
             cameraLauncher.launch(cameraImageUri)
         } catch (exception: Exception) {
-            binding.textImageStatus.text =
-                "Tidak dapat membuka kamera: ${exception.localizedMessage}"
+            binding.textImageStatus.text = "Tidak dapat membuka kamera: ${exception.localizedMessage}"
         }
     }
 
@@ -91,64 +72,49 @@ class CameraFragment : Fragment() {
         binding.imagePreview.setImageURI(uri)
         binding.textImageStatus.text = message
         binding.textClassificationResult.text = "Sedang mengidentifikasi gambar..."
+        binding.buttonOpenDiagnosis.visibility = View.GONE
         classifyImage(uri)
     }
 
     private fun classifyImage(uri: Uri) {
         val appContext = requireContext().applicationContext
-
         inferenceExecutor.execute {
             try {
-                val bitmap = appContext.contentResolver.openInputStream(uri)?.use { stream ->
-                    BitmapFactory.decodeStream(stream)
-                } ?: throw IllegalArgumentException("Gambar tidak dapat dibaca.")
-
+                val bitmap = appContext.contentResolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it) }
+                    ?: throw IllegalArgumentException("Gambar tidak dapat dibaca.")
                 val result = try {
-                    val helper = classifierHelper
-                        ?: ImageClassifierHelper(appContext).also { classifierHelper = it }
+                    val helper = classifierHelper ?: ImageClassifierHelper(appContext).also { classifierHelper = it }
                     helper.classify(bitmap)
                 } finally {
                     bitmap.recycle()
                 }
 
-                val confidenceText = String.format(
-                    Locale.getDefault(),
-                    "%.2f%%",
-                    result.confidence * 100f
-                )
-
-                val resultMessage = when {
-                    !result.isMango -> {
-                        "Gambar terdeteksi sebagai ${result.label}. " +
-                            "Gambar tersebut bukan daun mangga. Silakan pilih foto daun mangga."
-                    }
-
-                    result.isHealthyMango -> {
-                        "Hasil identifikasi: DAUN MANGGA SEHAT\n" +
-                            "Keyakinan model: $confidenceText"
-                    }
-
-                    result.isUnhealthyMango -> {
-                        "Hasil identifikasi: DAUN MANGGA TIDAK SEHAT\n" +
-                            "Keyakinan model: $confidenceText\n\n" +
-                            "Daun perlu diperiksa lebih lanjut melalui diagnosis gejala."
-                    }
-
+                val confidence = String.format(Locale.getDefault(), "%.2f%%", result.confidence * 100f)
+                val message = when {
+                    !result.isMango ->
+                        "Gambar terdeteksi sebagai ${result.label}. Gambar tersebut bukan daun mangga. Silakan pilih foto daun mangga."
+                    result.isHealthyMango ->
+                        "Hasil identifikasi: DAUN MANGGA SEHAT\nKeyakinan model: $confidence"
+                    result.isUnhealthyMango ->
+                        "Hasil identifikasi: DAUN MANGGA TIDAK SEHAT\nKeyakinan model: $confidence\n\nLanjutkan pemeriksaan melalui diagnosis gejala."
                     else -> "Model tidak dapat menentukan kelas gambar."
                 }
 
                 activity?.runOnUiThread {
-                    _binding?.let { currentBinding ->
-                        currentBinding.textImageStatus.text = "Identifikasi selesai"
-                        currentBinding.textClassificationResult.text = resultMessage
+                    _binding?.let { current ->
+                        current.textImageStatus.text = "Identifikasi selesai"
+                        current.textClassificationResult.text = message
+                        current.buttonOpenDiagnosis.visibility =
+                            if (result.isUnhealthyMango) View.VISIBLE else View.GONE
                     }
                 }
             } catch (exception: Exception) {
                 activity?.runOnUiThread {
-                    _binding?.let { currentBinding ->
-                        currentBinding.textImageStatus.text = "Identifikasi gagal"
-                        currentBinding.textClassificationResult.text =
+                    _binding?.let { current ->
+                        current.textImageStatus.text = "Identifikasi gagal"
+                        current.textClassificationResult.text =
                             "Terjadi kesalahan saat memproses gambar: ${exception.localizedMessage}"
+                        current.buttonOpenDiagnosis.visibility = View.GONE
                     }
                 }
             }
@@ -156,8 +122,8 @@ class CameraFragment : Fragment() {
     }
 
     override fun onDestroyView() {
-        super.onDestroyView()
         _binding = null
+        super.onDestroyView()
     }
 
     override fun onDestroy() {
