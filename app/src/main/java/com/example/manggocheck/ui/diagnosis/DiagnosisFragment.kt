@@ -77,17 +77,22 @@ class DiagnosisFragment : Fragment() {
 
         runButton.setOnClickListener {
             val result = ForwardChainingEngine.diagnose(selectedCodes)
-            if (result.candidates.isEmpty()) {
-                messageText.text = "Diagnosis belum dapat ditentukan berdasarkan kombinasi gejala yang dipilih. Silakan periksa kembali kondisi tanaman atau konsultasikan dengan ahli tanaman."
-                return@setOnClickListener
-            }
+            val diseaseNames = result.candidates.map { it.disease.name }
+            val diseaseDescriptions = result.candidates.map { it.disease.description }
+            val selectedSymptoms = result.selectedSymptoms.map { it.name }
+
+            // Simpan hasil diagnosis secara lokal agar dapat dibuka kembali dari halaman riwayat.
+            val historyId = DiagnosisHistoryStore.save(
+                requireContext(),
+                diseaseNames,
+                diseaseDescriptions,
+                selectedSymptoms
+            )
 
             val args = Bundle().apply {
-                putStringArrayList("diseaseNames", ArrayList(result.candidates.map { it.disease.name }))
-                putStringArrayList("diseaseDescriptions", ArrayList(result.candidates.map { it.disease.description }))
-                putStringArrayList("selectedSymptoms", ArrayList(result.selectedSymptoms.map { it.name }))
+                putString("historyId", historyId)
             }
-            findNavController().navigate(R.id.action_diagnosis_to_diagnosis_detail, args)
+            findNavController().navigate(R.id.action_diagnosis_input_to_diagnosis_detail, args)
         }
 
         refresh()
