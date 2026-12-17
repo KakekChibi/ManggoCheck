@@ -74,7 +74,6 @@
                     android:layout_marginTop="6dp"
                     android:text="Kenali berbagai perubahan dan tanda pada daun mangga."
                     android:textSize="14sp" />
-
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
@@ -104,9 +103,8 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="6dp"
-                    android:text="Pilih gejala untuk mengetahui kemungkinan penyakit."
+                    android:text="Lihat kembali hasil diagnosis yang pernah dilakukan dan kelola riwayatnya."
                     android:textSize="14sp" />
-
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
@@ -138,7 +136,6 @@
                     android:layout_marginTop="6dp"
                     android:text="Informasi mengenai aplikasi MangoCheck."
                     android:textSize="14sp" />
-
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
