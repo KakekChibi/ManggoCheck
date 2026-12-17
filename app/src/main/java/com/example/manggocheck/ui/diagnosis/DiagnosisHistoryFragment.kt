@@ -26,10 +26,6 @@ class DiagnosisHistoryFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-
-        view.findViewById<MaterialButton>(R.id.button_new_diagnosis).setOnClickListener {
-            findNavController().navigate(R.id.action_history_to_diagnosis_input)
-        }
         renderHistory(view)
     }
 
