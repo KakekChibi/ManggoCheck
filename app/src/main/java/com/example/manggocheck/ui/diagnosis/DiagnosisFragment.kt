@@ -8,6 +8,7 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
 import androidx.fragment.app.Fragment
+import androidx.navigation.NavOptions
 import androidx.navigation.fragment.findNavController
 import com.example.manggocheck.R
 import com.google.android.material.button.MaterialButton
@@ -81,7 +82,6 @@ class DiagnosisFragment : Fragment() {
             val diseaseDescriptions = result.candidates.map { it.disease.description }
             val selectedSymptoms = result.selectedSymptoms.map { it.name }
 
-            // Simpan hasil diagnosis secara lokal agar dapat dibuka kembali dari halaman riwayat.
             val historyId = DiagnosisHistoryStore.save(
                 requireContext(),
                 diseaseNames,
@@ -91,8 +91,21 @@ class DiagnosisFragment : Fragment() {
 
             val args = Bundle().apply {
                 putString("historyId", historyId)
+                putBoolean("fromHistory", false)
             }
-            findNavController().navigate(R.id.action_diagnosis_input_to_diagnosis_detail, args)
+
+            // Diagnosis is complete: remove Camera and symptom selection from the
+            // back stack so Back from the result returns to Home, not to the form.
+            val options = NavOptions.Builder()
+                .setPopUpTo(R.id.navigation_home, false)
+                .setLaunchSingleTop(true)
+                .build()
+
+            findNavController().navigate(
+                R.id.action_diagnosis_input_to_diagnosis_detail,
+                args,
+                options
+            )
         }
 
         refresh()
