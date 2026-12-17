@@ -61,7 +61,7 @@ class DiagnosisDetailFragment : Fragment() {
         view.findViewById<MaterialButton>(R.id.button_delete_history).setOnClickListener {
             val id = currentHistoryId
             if (id == null) {
-                findNavController().navigateUp()
+                navigateToHistory()
             } else {
                 AlertDialog.Builder(requireContext())
                     .setTitle("Hapus hasil diagnosis?")
@@ -69,17 +69,22 @@ class DiagnosisDetailFragment : Fragment() {
                     .setNegativeButton("Batal", null)
                     .setPositiveButton("Hapus") { _, _ ->
                         DiagnosisHistoryStore.delete(requireContext(), id)
-                        findNavController().popBackStack(R.id.navigation_diagnosis, false)
+                        navigateToHistory()
                     }
                     .show()
             }
         }
 
         view.findViewById<MaterialButton>(R.id.button_back_history).setOnClickListener {
-            findNavController().popBackStack(R.id.navigation_diagnosis, false)
-                .also { popped ->
-                    if (!popped) findNavController().navigate(R.id.navigation_diagnosis)
-                }
+            navigateToHistory()
+        }
+    }
+
+    private fun navigateToHistory() {
+        val navController = findNavController()
+        val returnedToHistory = navController.popBackStack(R.id.navigation_diagnosis, false)
+        if (!returnedToHistory) {
+            navController.navigate(R.id.navigation_diagnosis)
         }
     }
 }
