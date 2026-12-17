@@ -46,9 +46,6 @@
         android:label="Diagnosa Gejala"
         tools:layout="@layout/fragment_diagnosis_history">
         <action
-            android:id="@+id/action_history_to_diagnosis_input"
-            app:destination="@id/navigation_diagnosis_input" />
-        <action
             android:id="@+id/action_history_to_diagnosis_detail"
             app:destination="@id/navigation_diagnosis_detail" />
     </fragment>
@@ -56,7 +53,7 @@
     <fragment
         android:id="@+id/navigation_diagnosis_input"
         android:name="com.example.manggocheck.ui.diagnosis.DiagnosisFragment"
-        android:label="Diagnosis Baru"
+        android:label="Pilih Gejala"
         tools:layout="@layout/fragment_diagnosis">
         <action
             android:id="@+id/action_diagnosis_input_to_diagnosis_detail"
