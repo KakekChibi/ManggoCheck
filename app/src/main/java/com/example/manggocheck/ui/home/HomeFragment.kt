@@ -1,4 +1,3 @@
-
 package com.example.manggocheck.ui.home
 
 import android.os.Bundle
@@ -20,37 +19,21 @@ class HomeFragment : Fragment() {
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-
-        _binding = FragmentHomeBinding.inflate(
-            inflater, container, false
-        )
-
+        _binding = FragmentHomeBinding.inflate(inflater, container, false)
         return binding.root
     }
 
-    override fun onViewCreated(
-        view: View,
-        savedInstanceState: Bundle?
-    ) {
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
         binding.cardSymptoms.setOnClickListener {
-            findNavController().navigate(
-                R.id.action_home_to_symptom_list
-            )
+            findNavController().navigate(R.id.action_home_to_symptom_list)
         }
 
+        // Menu Diagnosa Gejala sekarang membuka riwayat, bukan form pemilihan gejala.
         binding.cardDiagnosis.setOnClickListener {
-            findNavController().navigate(
-                R.id.action_home_to_diagnosis
-            )
+            findNavController().navigate(R.id.action_home_to_diagnosis)
         }
-
-//        binding.cardAbout.setOnClickListener {
-//            findNavController().navigate(
-//                R.id.action_home_to_about
-//            )
-//        }
     }
 
     override fun onDestroyView() {
