@@ -50,7 +50,7 @@ class DiagnosisHistoryFragment : Fragment() {
                 isClickable = true
                 isFocusable = true
                 setOnClickListener {
-                    val args = Bundle().apply { putString("historyId", record.id) }
+                    val args = Bundle().apply {\n                        putString("historyId", record.id)\n                        putBoolean("fromHistory", true)\n                    }
                     findNavController().navigate(R.id.action_history_to_diagnosis_detail, args)
                 }
             }
