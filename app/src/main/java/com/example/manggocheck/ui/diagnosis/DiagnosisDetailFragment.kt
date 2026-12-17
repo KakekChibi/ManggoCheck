@@ -6,7 +6,6 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.LinearLayout
 import android.widget.TextView
-import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.Fragment
 import androidx.navigation.NavOptions
 import androidx.navigation.fragment.findNavController
@@ -62,55 +61,34 @@ class DiagnosisDetailFragment : Fragment() {
             symptoms.joinToString("\n") { "• $it" }
 
         val backButton = view.findViewById<MaterialButton>(R.id.button_back_history)
-        backButton.text = if (openedFromHistory) "Kembali ke Riwayat" else "Selesai"
+        backButton.text = if (openedFromHistory) "Kembali ke Riwayat" else "Kembali ke Kamera"
         backButton.setOnClickListener {
-            if (openedFromHistory) navigateToHistory() else navigateToHome()
-        }
-
-        view.findViewById<MaterialButton>(R.id.button_delete_history).setOnClickListener {
-            val id = currentHistoryId
-            if (id == null) {
-                if (openedFromHistory) navigateToHistory() else navigateToHome()
-            } else {
-                AlertDialog.Builder(requireContext())
-                    .setTitle("Hapus hasil diagnosis?")
-                    .setMessage("Hasil ini akan dihapus dari riwayat diagnosis.")
-                    .setNegativeButton("Batal", null)
-                    .setPositiveButton("Hapus") { _, _ ->
-                        DiagnosisHistoryStore.delete(requireContext(), id)
-                        if (openedFromHistory) navigateToHistory() else navigateToHome()
-                    }
-                    .show()
-            }
+            if (openedFromHistory) navigateToHistory() else navigateToCamera()
         }
     }
 
     private fun navigateToHistory() {
-        val navController = findNavController()
-        val returnedToHistory = navController.popBackStack(R.id.navigation_diagnosis, false)
-        if (!returnedToHistory) {
-            navController.navigate(
-                R.id.navigation_diagnosis,
-                null,
-                NavOptions.Builder()
-                    .setPopUpTo(R.id.navigation_home, false)
-                    .setLaunchSingleTop(true)
-                    .build()
-            )
-        }
+        // Replace the detail page with the history page so it cannot remain
+        // underneath the result when the user presses Back.
+        findNavController().navigate(
+            R.id.navigation_diagnosis,
+            null,
+            NavOptions.Builder()
+                .setPopUpTo(R.id.navigation_home, false)
+                .setLaunchSingleTop(true)
+                .build()
+        )
     }
 
-    private fun navigateToHome() {
-        val navController = findNavController()
-        if (!navController.popBackStack(R.id.navigation_home, false)) {
-            navController.navigate(
-                R.id.navigation_home,
-                null,
-                NavOptions.Builder()
-                    .setPopUpTo(R.id.mobile_navigation, true)
-                    .setLaunchSingleTop(true)
-                    .build()
-            )
-        }
+    private fun navigateToCamera() {
+        // A completed new diagnosis returns to Camera with a clean stack.
+        findNavController().navigate(
+            R.id.navigation_camera,
+            null,
+            NavOptions.Builder()
+                .setPopUpTo(R.id.navigation_home, false)
+                .setLaunchSingleTop(true)
+                .build()
+        )
     }
 }
