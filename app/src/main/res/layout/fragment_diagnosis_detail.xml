@@ -67,13 +67,5 @@
             android:text="Selesai"
             android:textAllCaps="false" />
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/button_delete_history"
-            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="Hapus Hasil Diagnosis"
-            android:textAllCaps="false" />
     </LinearLayout>
 </ScrollView>
