@@ -14,7 +14,7 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Daftar 43 Gejala Penyakit Mangga"
+            android:text="Daftar Gejala Penyakit Mangga"
             android:textSize="22sp"
             android:textStyle="bold"
             android:layout_marginBottom="8dp" />
@@ -50,7 +50,7 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="G01  Bercak cokelat tidak beraturan"
+                    android:text="Bercak cokelat tidak beraturan"
                     android:textStyle="bold"
                     android:textSize="16sp" />
                 <TextView
@@ -76,7 +76,7 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="G02  Bercak kehitaman pada daun"
+                    android:text="Bercak kehitaman pada daun"
                     android:textStyle="bold"
                     android:textSize="16sp" />
                 <TextView
@@ -102,7 +102,7 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="G03  Bercak dengan lingkaran kekuningan"
+                    android:text="Bercak dengan lingkaran kekuningan"
                     android:textStyle="bold"
                     android:textSize="16sp" />
                 <TextView
@@ -128,7 +128,7 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="G04  Bercak daun melebar"
+                    android:text="Bercak daun melebar"
                     android:textStyle="bold"
                     android:textSize="16sp" />
                 <TextView
@@ -154,7 +154,7 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="G05  Jaringan daun mengering"
+                    android:text="Jaringan daun mengering"
                     android:textStyle="bold"
                     android:textSize="16sp" />
                 <TextView
@@ -180,7 +180,7 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="G06  Daun berlubang akibat jaringan mati"
+                    android:text="Daun berlubang akibat jaringan mati"
                     android:textStyle="bold"
                     android:textSize="16sp" />
                 <TextView
@@ -206,7 +206,7 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="G07  Daun muda mengering"
+                    android:text="Daun muda mengering"
                     android:textStyle="bold"
                     android:textSize="16sp" />
                 <TextView
@@ -241,7 +241,7 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="G08  Bercak kecil berwarna cokelat"
+                    android:text="Bercak kecil berwarna cokelat"
                     android:textStyle="bold"
                     android:textSize="16sp" />
                 <TextView
@@ -267,7 +267,7 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="G09  Bercak dengan bagian tengah keabu-abuan"
+                    android:text="Bercak dengan bagian tengah keabu-abuan"
                     android:textStyle="bold"
                     android:textSize="16sp" />
                 <TextView
@@ -293,7 +293,7 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="G10  Permukaan bercak sedikit menonjol"
+                    android:text="Permukaan bercak sedikit menonjol"
                     android:textStyle="bold"
                     android:textSize="16sp" />
                 <TextView
@@ -319,7 +319,7 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="G11  Daun muda berubah bentuk"
+                    android:text="Daun muda berubah bentuk"
                     android:textStyle="bold"
                     android:textSize="16sp" />
                 <TextView
@@ -345,7 +345,7 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="G12  Daun mengeriting"
+                    android:text="Daun mengeriting"
                     android:textStyle="bold"
                     android:textSize="16sp" />
                 <TextView
@@ -371,7 +371,7 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="G13  Daun berlubang tidak beraturan"
+                    android:text="Daun berlubang tidak beraturan"
                     android:textStyle="bold"
                     android:textSize="16sp" />
                 <TextView
@@ -397,7 +397,7 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="G14  Daun gugur sebelum waktunya"
+                    android:text="Daun gugur sebelum waktunya"
                     android:textStyle="bold"
                     android:textSize="16sp" />
                 <TextView
@@ -432,7 +432,7 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="G15  Ujung ranting mengering"
+                    android:text="Ujung ranting mengering"
                     android:textStyle="bold"
                     android:textSize="16sp" />
                 <TextView
@@ -458,7 +458,7 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="G16  Daun pada ranting mengering"
+                    android:text="Daun pada ranting mengering"
                     android:textStyle="bold"
                     android:textSize="16sp" />
                 <TextView
@@ -484,7 +484,7 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="G17  Ranting berubah warna menjadi cokelat kehitaman"
+                    android:text="Ranting berubah warna menjadi cokelat kehitaman"
                     android:textStyle="bold"
                     android:textSize="16sp" />
                 <TextView
@@ -510,7 +510,7 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="G18  Kulit batang mengalami retakan"
+                    android:text="Kulit batang mengalami retakan"
                     android:textStyle="bold"
                     android:textSize="16sp" />
                 <TextView
@@ -536,7 +536,7 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="G19  Keluar getah dari batang"
+                    android:text="Keluar getah dari batang"
                     android:textStyle="bold"
                     android:textSize="16sp" />
                 <TextView
@@ -562,7 +562,7 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="G20  Jaringan bagian dalam ranting berubah cokelat"
+                    android:text="Jaringan bagian dalam ranting berubah cokelat"
                     android:textStyle="bold"
                     android:textSize="16sp" />
                 <TextView
@@ -588,7 +588,7 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="G21  Cabang mengalami kematian bertahap"
+                    android:text="Cabang mengalami kematian bertahap"
                     android:textStyle="bold"
                     android:textSize="16sp" />
                 <TextView
@@ -623,7 +623,7 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="G22  Lapisan putih seperti tepung"
+                    android:text="Lapisan putih seperti tepung"
                     android:textStyle="bold"
                     android:textSize="16sp" />
                 <TextView
@@ -649,7 +649,7 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="G23  Bercak putih pada permukaan daun"
+                    android:text="Bercak putih pada permukaan daun"
                     android:textStyle="bold"
                     android:textSize="16sp" />
                 <TextView
@@ -675,7 +675,7 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="G24  Lapisan putih semakin meluas"
+                    android:text="Lapisan putih semakin meluas"
                     android:textStyle="bold"
                     android:textSize="16sp" />
                 <TextView
@@ -701,7 +701,7 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="G25  Daun muda mengalami perubahan bentuk"
+                    android:text="Daun muda mengalami perubahan bentuk"
                     android:textStyle="bold"
                     android:textSize="16sp" />
                 <TextView
@@ -727,7 +727,7 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="G26  Daun berubah warna menjadi kecokelatan"
+                    android:text="Daun berubah warna menjadi kecokelatan"
                     android:textStyle="bold"
                     android:textSize="16sp" />
                 <TextView
@@ -753,7 +753,7 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="G27  Daun mengering"
+                    android:text="Daun mengering"
                     android:textStyle="bold"
                     android:textSize="16sp" />
                 <TextView
@@ -779,7 +779,7 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="G28  Daun gugur sebelum waktunya"
+                    android:text="Daun gugur sebelum waktunya"
                     android:textStyle="bold"
                     android:textSize="16sp" />
                 <TextView
@@ -814,7 +814,7 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="G29  Bercak bulat pada daun"
+                    android:text="Bercak bulat pada daun"
                     android:textStyle="bold"
                     android:textSize="16sp" />
                 <TextView
@@ -840,7 +840,7 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="G30  Bercak berwarna cokelat"
+                    android:text="Bercak berwarna cokelat"
                     android:textStyle="bold"
                     android:textSize="16sp" />
                 <TextView
@@ -866,7 +866,7 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="G31  Bercak dengan bagian tengah abu-abu"
+                    android:text="Bercak dengan bagian tengah abu-abu"
                     android:textStyle="bold"
                     android:textSize="16sp" />
                 <TextView
@@ -892,7 +892,7 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="G32  Tepi bercak berwarna gelap"
+                    android:text="Tepi bercak berwarna gelap"
                     android:textStyle="bold"
                     android:textSize="16sp" />
                 <TextView
@@ -918,7 +918,7 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="G33  Bercak menyebar pada permukaan daun"
+                    android:text="Bercak menyebar pada permukaan daun"
                     android:textStyle="bold"
                     android:textSize="16sp" />
                 <TextView
@@ -944,7 +944,7 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="G34  Bercak saling menyatu"
+                    android:text="Bercak saling menyatu"
                     android:textStyle="bold"
                     android:textSize="16sp" />
                 <TextView
@@ -970,7 +970,7 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="G35  Daun menguning di sekitar bercak"
+                    android:text="Daun menguning di sekitar bercak"
                     android:textStyle="bold"
                     android:textSize="16sp" />
                 <TextView
@@ -996,7 +996,7 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="G36  Bagian daun mengering"
+                    android:text="Bagian daun mengering"
                     android:textStyle="bold"
                     android:textSize="16sp" />
                 <TextView
@@ -1031,7 +1031,7 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="G37  Lapisan hitam pada permukaan daun"
+                    android:text="Lapisan hitam pada permukaan daun"
                     android:textStyle="bold"
                     android:textSize="16sp" />
                 <TextView
@@ -1057,7 +1057,7 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="G38  Lapisan hitam menyebar pada daun"
+                    android:text="Lapisan hitam menyebar pada daun"
                     android:textStyle="bold"
                     android:textSize="16sp" />
                 <TextView
@@ -1083,7 +1083,7 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="G39  Permukaan daun terlihat kotor"
+                    android:text="Permukaan daun terlihat kotor"
                     android:textStyle="bold"
                     android:textSize="16sp" />
                 <TextView
@@ -1109,7 +1109,7 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="G40  Lapisan hitam menutupi tulang daun"
+                    android:text="Lapisan hitam menutupi tulang daun"
                     android:textStyle="bold"
                     android:textSize="16sp" />
                 <TextView
@@ -1135,7 +1135,7 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="G41  Daun terasa lengket"
+                    android:text="Daun terasa lengket"
                     android:textStyle="bold"
                     android:textSize="16sp" />
                 <TextView
@@ -1161,7 +1161,7 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="G42  Lapisan hitam dapat terhapus ketika digosok"
+                    android:text="Lapisan hitam dapat terhapus ketika digosok"
                     android:textStyle="bold"
                     android:textSize="16sp" />
                 <TextView
@@ -1187,7 +1187,7 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="G43  Permukaan daun tertutup lapisan tebal"
+                    android:text="Permukaan daun tertutup lapisan tebal"
                     android:textStyle="bold"
                     android:textSize="16sp" />
                 <TextView
