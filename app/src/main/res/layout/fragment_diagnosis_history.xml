@@ -17,17 +17,9 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="6dp"
-        android:text="Hasil diagnosis yang pernah Anda lakukan tersimpan di sini. Pilih salah satu riwayat untuk melihat detailnya."
+        android:text="Hasil diagnosis yang pernah Anda lakukan tersimpan di sini. Pilih salah satu riwayat untuk melihat detailnya. Untuk melakukan diagnosis baru, buka menu Camera dan pindai daun mangga."
         android:textColor="?attr/colorOnSurface"
         android:textSize="14sp" />
-
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/button_new_diagnosis"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="14dp"
-        android:text="Diagnosis Baru"
-        android:textAllCaps="false" />
 
     <ScrollView
         android:layout_width="match_parent"
@@ -49,7 +41,7 @@
         android:layout_height="wrap_content"
         android:gravity="center"
         android:padding="24dp"
-        android:text="Belum ada riwayat diagnosis. Tekan Diagnosis Baru untuk memulai."
+        android:text="Belum ada riwayat diagnosis. Buka menu Camera untuk memulai pemeriksaan daun mangga."
         android:textColor="?attr/colorOnSurface"
         android:textSize="14sp"
         android:visibility="gone" />
