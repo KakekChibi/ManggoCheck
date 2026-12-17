@@ -34,7 +34,7 @@ class DiagnosisDetailFragment : Fragment() {
             ?: arguments?.getStringArrayList("selectedSymptoms").orEmpty()
 
         view.findViewById<TextView>(R.id.text_diagnosis_summary).text = when {
-            names.isEmpty() -> "Hasil diagnosis belum dapat ditentukan berdasarkan kombinasi gejala yang dipilih. Periksa kembali kondisi tanaman atau konsultasikan dengan ahli tanaman."
+            names.isEmpty() -> "Hasil diagnosis belum dapat ditentukan berdasarkan kombinasi gejala yang dipilih. Silakan pilih ulang gejala yang paling sesuai dengan kondisi tanaman."
             names.size == 1 -> "Berdasarkan gejala yang Anda pilih, hasil diagnosis menunjukkan:"
             else -> "Terdapat beberapa kemungkinan penyakit berdasarkan gejala yang Anda pilih:"
         }
@@ -61,15 +61,20 @@ class DiagnosisDetailFragment : Fragment() {
             symptoms.joinToString("\n") { "• $it" }
 
         val backButton = view.findViewById<MaterialButton>(R.id.button_back_history)
-        backButton.text = if (openedFromHistory) "Kembali ke Riwayat" else "Kembali ke Kamera"
+        backButton.text = when {
+            openedFromHistory -> "Kembali ke Riwayat"
+            names.isEmpty() -> "Pilih Ulang Gejala"
+            else -> "Kembali ke Riwayat"
+        }
         backButton.setOnClickListener {
-            if (openedFromHistory) navigateToHistory() else navigateToCamera()
+            when {
+                openedFromHistory || names.isNotEmpty() -> navigateToHistory()
+                else -> navigateToSymptomSelection()
+            }
         }
     }
 
     private fun navigateToHistory() {
-        // Replace the detail page with the history page so it cannot remain
-        // underneath the result when the user presses Back.
         findNavController().navigate(
             R.id.navigation_diagnosis,
             null,
@@ -80,10 +85,11 @@ class DiagnosisDetailFragment : Fragment() {
         )
     }
 
-    private fun navigateToCamera() {
-        // A completed new diagnosis returns to Camera with a clean stack.
+    private fun navigateToSymptomSelection() {
+        // Remove the result page and open a fresh symptom-selection form.
+        // The previous undetermined result remains saved in diagnosis history.
         findNavController().navigate(
-            R.id.navigation_camera,
+            R.id.navigation_diagnosis_input,
             null,
             NavOptions.Builder()
                 .setPopUpTo(R.id.navigation_home, false)
