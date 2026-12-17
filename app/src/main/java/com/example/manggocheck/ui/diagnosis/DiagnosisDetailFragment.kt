@@ -8,12 +8,14 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.Fragment
+import androidx.navigation.NavOptions
 import androidx.navigation.fragment.findNavController
 import com.example.manggocheck.R
 import com.google.android.material.button.MaterialButton
 
 class DiagnosisDetailFragment : Fragment() {
     private var currentHistoryId: String? = null
+    private var openedFromHistory = false
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View =
         inflater.inflate(R.layout.fragment_diagnosis_detail, container, false)
@@ -22,6 +24,7 @@ class DiagnosisDetailFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
 
         currentHistoryId = arguments?.getString("historyId")
+        openedFromHistory = arguments?.getBoolean("fromHistory", false) ?: false
         val record = currentHistoryId?.let { DiagnosisHistoryStore.get(requireContext(), it) }
 
         val names = record?.diseaseNames
@@ -58,10 +61,16 @@ class DiagnosisDetailFragment : Fragment() {
         view.findViewById<TextView>(R.id.text_selected_symptoms).text =
             symptoms.joinToString("\n") { "• $it" }
 
+        val backButton = view.findViewById<MaterialButton>(R.id.button_back_history)
+        backButton.text = if (openedFromHistory) "Kembali ke Riwayat" else "Selesai"
+        backButton.setOnClickListener {
+            if (openedFromHistory) navigateToHistory() else navigateToHome()
+        }
+
         view.findViewById<MaterialButton>(R.id.button_delete_history).setOnClickListener {
             val id = currentHistoryId
             if (id == null) {
-                navigateToHistory()
+                if (openedFromHistory) navigateToHistory() else navigateToHome()
             } else {
                 AlertDialog.Builder(requireContext())
                     .setTitle("Hapus hasil diagnosis?")
@@ -69,14 +78,10 @@ class DiagnosisDetailFragment : Fragment() {
                     .setNegativeButton("Batal", null)
                     .setPositiveButton("Hapus") { _, _ ->
                         DiagnosisHistoryStore.delete(requireContext(), id)
-                        navigateToHistory()
+                        if (openedFromHistory) navigateToHistory() else navigateToHome()
                     }
                     .show()
             }
-        }
-
-        view.findViewById<MaterialButton>(R.id.button_back_history).setOnClickListener {
-            navigateToHistory()
         }
     }
 
@@ -84,7 +89,28 @@ class DiagnosisDetailFragment : Fragment() {
         val navController = findNavController()
         val returnedToHistory = navController.popBackStack(R.id.navigation_diagnosis, false)
         if (!returnedToHistory) {
-            navController.navigate(R.id.navigation_diagnosis)
+            navController.navigate(
+                R.id.navigation_diagnosis,
+                null,
+                NavOptions.Builder()
+                    .setPopUpTo(R.id.navigation_home, false)
+                    .setLaunchSingleTop(true)
+                    .build()
+            )
+        }
+    }
+
+    private fun navigateToHome() {
+        val navController = findNavController()
+        if (!navController.popBackStack(R.id.navigation_home, false)) {
+            navController.navigate(
+                R.id.navigation_home,
+                null,
+                NavOptions.Builder()
+                    .setPopUpTo(R.id.mobile_navigation, true)
+                    .setLaunchSingleTop(true)
+                    .build()
+            )
         }
     }
 }
