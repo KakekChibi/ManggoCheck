@@ -58,5 +58,22 @@
             android:text="Catatan: hasil diagnosis merupakan perkiraan berdasarkan gejala yang dipilih dan basis pengetahuan aplikasi. Untuk memastikan kondisi tanaman, lakukan pemeriksaan lebih lanjut."
             android:textColor="?attr/colorOnSurface"
             android:textSize="13sp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/button_back_history"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="Kembali ke Riwayat"
+            android:textAllCaps="false" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/button_delete_history"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Hapus Hasil Diagnosis"
+            android:textAllCaps="false" />
     </LinearLayout>
 </ScrollView>
