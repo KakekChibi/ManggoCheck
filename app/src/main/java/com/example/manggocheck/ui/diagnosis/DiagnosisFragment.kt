@@ -12,6 +12,7 @@ import androidx.navigation.NavOptions
 import androidx.navigation.fragment.findNavController
 import com.example.manggocheck.R
 import com.google.android.material.button.MaterialButton
+import com.google.android.material.card.MaterialCardView
 import com.google.android.material.checkbox.MaterialCheckBox
 
 class DiagnosisFragment : Fragment() {
@@ -29,40 +30,48 @@ class DiagnosisFragment : Fragment() {
         val runButton = view.findViewById<MaterialButton>(R.id.button_run_diagnosis)
 
         fun refresh() {
-            countText.text = "Gejala dipilih: ${selectedCodes.size}/5"
+            countText.text = "${selectedCodes.size} dari 5 gejala dipilih"
             runButton.isEnabled = selectedCodes.size in 4..5
             messageText.text = when {
-                selectedCodes.size < 4 -> "Pilih minimal 4 gejala untuk melakukan diagnosis."
-                selectedCodes.size == 5 -> "Anda telah memilih jumlah gejala maksimal. Tekan Diagnosis untuk melihat hasil."
-                else -> "Anda dapat memilih satu gejala lagi atau langsung melakukan diagnosis."
+                selectedCodes.size < 4 -> "Pilih minimal 4 gejala untuk melanjutkan."
+                selectedCodes.size == 5 -> "Batas pilihan tercapai. Anda dapat melanjutkan diagnosis."
+                else -> "Pilihan sudah cukup. Anda dapat memilih satu gejala lagi atau melanjutkan."
             }
         }
 
-        val leafHeader = TextView(requireContext()).apply {
-            text = "Gejala pada Daun"
-            textSize = 17f
-            setTypeface(null, android.graphics.Typeface.BOLD)
-            setTextColor(resources.getColor(com.google.android.material.R.color.design_default_color_primary, null))
-            setPadding(0, 12, 0, 6)
-        }
-        options.addView(leafHeader)
-
-        val branchHeader = TextView(requireContext()).apply {
-            text = "Gejala pada Ranting dan Batang"
-            textSize = 17f
-            setTypeface(null, android.graphics.Typeface.BOLD)
-            setTextColor(resources.getColor(com.google.android.material.R.color.design_default_color_primary, null))
-            setPadding(0, 22, 0, 6)
+        fun addSectionHeader(title: String) {
+            val header = TextView(requireContext()).apply {
+                text = title
+                textSize = 16f
+                setTypeface(null, android.graphics.Typeface.BOLD)
+                setTextColor(resources.getColor(com.google.android.material.R.color.design_default_color_primary, null))
+                setPadding(4, dp(18), 4, dp(8))
+            }
+            options.addView(header)
         }
 
+        addSectionHeader("Gejala pada Daun")
         ExpertSystemData.symptoms.forEach { symptom ->
             val number = symptom.code.removePrefix("G").toInt()
-            if (number == 15) options.addView(branchHeader)
+            if (number == 15) addSectionHeader("Gejala pada Ranting dan Batang")
+
+            val card = MaterialCardView(requireContext()).apply {
+                radius = dp(12).toFloat()
+                cardElevation = dp(1).toFloat()
+                strokeWidth = dp(1)
+                strokeColor = resources.getColor(com.google.android.material.R.color.design_default_color_secondary, null)
+                setCardBackgroundColor(resources.getColor(com.google.android.material.R.color.design_default_color_surface, null))
+                useCompatPadding = true
+                isClickable = true
+                isFocusable = true
+            }
 
             val checkbox = MaterialCheckBox(requireContext()).apply {
-                text = "${symptom.name}\n${symptom.description}"
+                // Tampilkan nama gejala saja agar daftar lebih ringkas dan mudah dipindai.
+                text = symptom.name
                 textSize = 14f
-                setPadding(4, 8, 4, 8)
+                minHeight = dp(52)
+                setPadding(dp(10), dp(8), dp(10), dp(8))
                 setOnCheckedChangeListener { button, checked ->
                     if (checked && selectedCodes.size >= 5) {
                         button.isChecked = false
@@ -73,7 +82,23 @@ class DiagnosisFragment : Fragment() {
                     }
                 }
             }
-            options.addView(checkbox)
+
+            card.addView(
+                checkbox,
+                ViewGroup.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT,
+                    ViewGroup.LayoutParams.WRAP_CONTENT
+                )
+            )
+            card.setOnClickListener { checkbox.isChecked = !checkbox.isChecked }
+
+            val params = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            ).apply {
+                bottomMargin = dp(8)
+            }
+            options.addView(card, params)
         }
 
         runButton.setOnClickListener {
@@ -94,9 +119,7 @@ class DiagnosisFragment : Fragment() {
                 putBoolean("fromHistory", false)
             }
 
-            // Diagnosis is complete: remove Camera and symptom selection from the
-            // back stack so Back from the result returns to Home, not to the form.
-            val options = NavOptions.Builder()
+            val navOptions = NavOptions.Builder()
                 .setPopUpTo(R.id.navigation_home, false)
                 .setLaunchSingleTop(true)
                 .build()
@@ -104,12 +127,15 @@ class DiagnosisFragment : Fragment() {
             findNavController().navigate(
                 R.id.action_diagnosis_input_to_diagnosis_detail,
                 args,
-                options
+                navOptions
             )
         }
 
         refresh()
     }
+
+    private fun dp(value: Int): Int =
+        (value * resources.displayMetrics.density).toInt()
 
     override fun onDestroyView() {
         selectedCodes.clear()
