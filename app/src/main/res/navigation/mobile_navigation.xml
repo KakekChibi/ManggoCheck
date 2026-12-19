@@ -32,7 +32,11 @@
         android:id="@+id/navigation_library"
         android:name="com.example.manggocheck.ui.symptoms.SymptomsFragment"
         android:label="Library"
-        tools:layout="@layout/fragment_symptoms" />
+        tools:layout="@layout/fragment_symptoms">
+        <action
+            android:id="@+id/action_library_to_disease_info"
+            app:destination="@id/navigation_disease_info" />
+    </fragment>
 
     <fragment
         android:id="@+id/navigation_symptom_list"
