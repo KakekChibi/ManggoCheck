@@ -5,6 +5,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
+import androidx.navigation.fragment.findNavController
 import com.example.manggocheck.databinding.FragmentDiseaseInfoBinding
 
 class DiseaseInfoFragment : Fragment() {
@@ -115,6 +116,10 @@ Lapisan hitam tersebut dapat menutupi permukaan daun sehingga mengurangi penerim
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+        binding.buttonDiseaseBack.setOnClickListener {
+            findNavController().navigateUp()
+        }
+
         val diseaseName = arguments?.getString("diseaseName").orEmpty()
         val info = diseaseInformation[diseaseName]
 
@@ -128,7 +133,7 @@ Lapisan hitam tersebut dapat menutupi permukaan daun sehingga mengurangi penerim
         binding.textDiseaseTitle.text = info.title
         binding.textDiseaseExplanation.text = info.explanation
         binding.textDiseaseTreatments.text = info.treatments.mapIndexed { index, treatment ->
-            "${index + 1}. $treatment"
+            "• $treatment"
         }.joinToString("\n\n")
     }
 
