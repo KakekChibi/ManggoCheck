@@ -31,54 +31,59 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:paddingStart="20dp"
-            android:paddingTop="22dp"
-            android:paddingEnd="20dp">
+            android:paddingStart="22dp"
+            android:paddingTop="24dp"
+            android:paddingEnd="22dp">
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="HASIL DIAGNOSIS"
-                android:textColor="#78836F"
+                android:textColor="#718064"
                 android:textSize="12sp"
-                android:textStyle="bold"
-                android:letterSpacing="0.08" />
+                android:letterSpacing="0.08"
+                android:textStyle="bold" />
 
+            <!-- Nama penyakit ditampilkan langsung di atas latar halaman, tanpa kotak menonjol. -->
             <LinearLayout
                 android:id="@+id/layout_disease_results"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:background="#EDF2E8"
-                android:orientation="vertical"
-                android:padding="16dp" />
+                android:layout_marginTop="9dp"
+                android:orientation="vertical" />
 
             <TextView
                 android:id="@+id/text_diagnosis_summary"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:textColor="#5A6658"
+                android:layout_marginTop="8dp"
+                android:textColor="#68745F"
                 android:textSize="13sp"
                 android:lineSpacingExtra="3dp" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginTop="22dp"
+                android:background="#E5E7DC" />
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="26dp"
+                android:layout_marginTop="22dp"
                 android:layout_marginBottom="10dp"
                 android:text="Gejala yang Anda pilih"
-                android:textColor="#1B2E0F"
-                android:textSize="17sp"
+                android:textColor="#263B20"
+                android:textSize="16sp"
                 android:textStyle="bold" />
 
             <TextView
                 android:id="@+id/text_selected_symptoms"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="#FFFFFF"
+                android:background="#F0F1E9"
                 android:padding="16dp"
-                android:textColor="#5A6658"
+                android:textColor="#586451"
                 android:textSize="13sp"
                 android:lineSpacingExtra="6dp" />
 
