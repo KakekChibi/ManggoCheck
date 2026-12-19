@@ -43,37 +43,26 @@ class DiagnosisFragment : Fragment() {
             }
         }
 
-        fun addSectionHeader(title: String, subtitle: String) {
-            val header = LinearLayout(requireContext()).apply {
-                orientation = LinearLayout.VERTICAL
-                setPadding(0, dp(18), 0, dp(8))
-            }
+        fun addSectionHeader(title: String) {
             val heading = TextView(requireContext()).apply {
                 text = title
                 textSize = 16f
                 setTypeface(typeface, Typeface.BOLD)
                 setTextColor(MaterialColors.getColor(options, com.google.android.material.R.attr.colorPrimary))
+                setPadding(0, dp(18), 0, dp(8))
             }
-            val description = TextView(requireContext()).apply {
-                text = subtitle
-                textSize = 12f
-                setTextColor(MaterialColors.getColor(options, com.google.android.material.R.attr.colorOnSurfaceVariant))
-                setPadding(0, dp(3), 0, 0)
-            }
-            header.addView(heading)
-            header.addView(description)
-            options.addView(header)
+            options.addView(heading)
         }
 
-        addSectionHeader("Kondisi Daun", "Pilih gejala yang terlihat pada daun mangga.")
+        addSectionHeader("Kondisi Daun")
 
         ExpertSystemData.symptoms.forEach { symptom ->
             val number = symptom.code.removePrefix("G").toInt()
             if (number == 15) {
-                addSectionHeader("Kondisi Ranting dan Batang", "Pilih gejala yang terlihat pada ranting atau batang.")
+                addSectionHeader("Kondisi Ranting dan Batang")
             }
             if (number == 22) {
-                addSectionHeader("Kondisi Daun", "Pilih gejala yang terlihat pada daun mangga.")
+                addSectionHeader("Kondisi Daun")
             }
 
             val checkbox = MaterialCheckBox(requireContext()).apply {
