@@ -27,55 +27,77 @@ class DiagnosisDetailFragment : Fragment() {
 
         currentHistoryId = arguments?.getString("historyId")
         openedFromHistory = arguments?.getBoolean("fromHistory", false) ?: false
-        val record = currentHistoryId?.let { DiagnosisHistoryStore.get(requireContext(), it) }
 
-        val names = record?.diseaseNames
-            ?: arguments?.getStringArrayList("diseaseNames").orEmpty()
-        val symptoms = record?.selectedSymptoms
-            ?: arguments?.getStringArrayList("selectedSymptoms").orEmpty()
-
-        view.findViewById<TextView>(R.id.text_diagnosis_summary).text = when {
-            names.isEmpty() -> "Kombinasi gejala yang dipilih belum menunjukkan kecocokan dengan penyakit yang tersedia. Silakan pilih ulang gejala yang paling sesuai dengan kondisi tanaman."
-            names.size == 1 -> "Berdasarkan gejala yang Anda pilih, kemungkinan penyakit pada tanaman mangga adalah:"
-            else -> "Berdasarkan gejala yang Anda pilih, terdapat beberapa kemungkinan penyakit:"
+        val record = currentHistoryId?.let { historyId ->
+            DiagnosisHistoryStore.get(requireContext(), historyId)
         }
 
-        val resultContainer = view.findViewById<LinearLayout>(R.id.layout_disease_results)
+        val diseaseNames = record?.diseaseNames
+            ?: arguments?.getStringArrayList("diseaseNames").orEmpty()
+
+        val selectedSymptoms = record?.selectedSymptoms
+            ?: arguments?.getStringArrayList("selectedSymptoms").orEmpty()
+
+        val resultContainer =
+            view.findViewById<LinearLayout>(R.id.layout_disease_results)
+
+        // Hanya membersihkan dan mengisi container hasil diagnosis.
+        // Tidak ada lagi layout_diagnosis_explanations karena bagian penjelasan dihapus.
         resultContainer.removeAllViews()
 
-        if (names.isEmpty()) {
-            addDiseaseName(resultContainer, "Diagnosis belum dapat ditentukan", isUndetermined = true)
+        if (diseaseNames.isEmpty()) {
+            addDiseaseName(
+                resultContainer,
+                "Diagnosis belum dapat ditentukan",
+                isUndetermined = true
+            )
+            view.findViewById<TextView>(R.id.text_diagnosis_summary).text =
+                "Kombinasi gejala yang dipilih belum menunjukkan kecocokan dengan penyakit yang tersedia. Silakan pilih ulang gejala yang paling sesuai dengan kondisi tanaman."
         } else {
-            names.forEach { name -> addDiseaseName(resultContainer, name) }
+            diseaseNames.forEach { diseaseName ->
+                addDiseaseName(resultContainer, diseaseName)
+            }
+
+            view.findViewById<TextView>(R.id.text_diagnosis_summary).text =
+                if (diseaseNames.size == 1) {
+                    "Berdasarkan gejala yang Anda pilih, kemungkinan penyakit pada tanaman mangga adalah:"
+                } else {
+                    "Berdasarkan gejala yang Anda pilih, terdapat beberapa kemungkinan penyakit:"
+                }
         }
 
         view.findViewById<TextView>(R.id.text_selected_symptoms).text =
-            symptoms.joinToString("\n\n") { "•  $it" }
+            selectedSymptoms.joinToString("\n\n") { "•  $it" }
                 .ifBlank { "Tidak ada gejala yang tersimpan." }
 
-        val primaryButton = view.findViewById<MaterialButton>(R.id.button_back_history)
+        // Tombol utama tetap mempertahankan fungsi navigasi aplikasi.
+        val primaryButton =
+            view.findViewById<MaterialButton>(R.id.button_back_history)
+
         primaryButton.text = when {
             openedFromHistory -> "Kembali ke Riwayat"
-            names.isEmpty() -> "Pilih Ulang Gejala"
+            diseaseNames.isEmpty() -> "Pilih Ulang Gejala"
             else -> "Kembali ke Riwayat"
         }
+
         primaryButton.setOnClickListener {
             when {
-                openedFromHistory || names.isNotEmpty() -> navigateToHistory()
+                openedFromHistory || diseaseNames.isNotEmpty() -> navigateToHistory()
                 else -> navigateToSymptomSelection()
             }
         }
 
-        // Tombol ini secara langsung membuka tab/halaman Library yang berisi daftar penyakit.
-        view.findViewById<MaterialButton>(R.id.button_disease_list).setOnClickListener {
-            findNavController().navigate(
-                R.id.navigation_library,
-                null,
-                NavOptions.Builder()
-                    .setLaunchSingleTop(true)
-                    .build()
-            )
-        }
+        // Tombol tambahan membuka halaman Library / Daftar Penyakit.
+        view.findViewById<MaterialButton>(R.id.button_disease_list)
+            .setOnClickListener {
+                findNavController().navigate(
+                    R.id.navigation_library,
+                    null,
+                    NavOptions.Builder()
+                        .setLaunchSingleTop(true)
+                        .build()
+                )
+            }
     }
 
     private fun addDiseaseName(
@@ -83,20 +105,22 @@ class DiagnosisDetailFragment : Fragment() {
         name: String,
         isUndetermined: Boolean = false
     ) {
-        val text = TextView(requireContext()).apply {
-            this.text = name
+        val diseaseNameView = TextView(requireContext()).apply {
+            text = name
             textSize = if (isUndetermined) 21f else 26f
             setTextColor(android.graphics.Color.parseColor("#263B20"))
             setTypeface(null, android.graphics.Typeface.BOLD)
-            setLineSpacing(dp(2).toFloat(), 1f)
+            setLineSpacing(2f, 1f)
         }
+
         val params = LinearLayout.LayoutParams(
             LinearLayout.LayoutParams.MATCH_PARENT,
             LinearLayout.LayoutParams.WRAP_CONTENT
         ).apply {
-            bottomMargin = dp(3)
+            bottomMargin = (3 * resources.displayMetrics.density).toInt()
         }
-        container.addView(text, params)
+
+        container.addView(diseaseNameView, params)
     }
 
     private fun navigateToHistory() {
@@ -120,7 +144,4 @@ class DiagnosisDetailFragment : Fragment() {
                 .build()
         )
     }
-
-    private fun dp(value: Int): Int =
-        (value * resources.displayMetrics.density).toInt()
 }
