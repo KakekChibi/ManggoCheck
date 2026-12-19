@@ -1,6 +1,9 @@
 package com.example.manggocheck.ui.diagnosis
 
+import android.graphics.Color
+import android.graphics.Typeface
 import android.os.Bundle
+import android.util.TypedValue
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -21,6 +24,8 @@ class DiagnosisFragment : Fragment() {
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View =
         inflater.inflate(R.layout.fragment_diagnosis, container, false)
 
+    private fun dp(value: Int): Int = (value * resources.displayMetrics.density).toInt()
+
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
@@ -34,44 +39,47 @@ class DiagnosisFragment : Fragment() {
             runButton.isEnabled = selectedCodes.size in 4..5
             messageText.text = when {
                 selectedCodes.size < 4 -> "Pilih minimal 4 gejala untuk melanjutkan."
-                selectedCodes.size == 5 -> "Batas pilihan tercapai. Anda dapat melanjutkan diagnosis."
-                else -> "Pilihan sudah cukup. Anda dapat memilih satu gejala lagi atau melanjutkan."
+                selectedCodes.size == 5 -> "Batas pilihan tercapai. Anda dapat mulai melakukan diagnosis."
+                else -> "Pilihan sudah cukup. Anda dapat memilih satu gejala lagi atau langsung diagnosis."
             }
         }
 
-        fun addSectionHeader(title: String) {
-            val header = TextView(requireContext()).apply {
+        fun addSectionHeader(title: String, subtitle: String) {
+            val header = LinearLayout(requireContext()).apply {
+                orientation = LinearLayout.VERTICAL
+                setPadding(0, dp(18), 0, dp(8))
+            }
+            val heading = TextView(requireContext()).apply {
                 text = title
                 textSize = 16f
-                setTypeface(null, android.graphics.Typeface.BOLD)
-                setTextColor(resources.getColor(com.google.android.material.R.color.design_default_color_primary, null))
-                setPadding(4, dp(18), 4, dp(8))
+                setTypeface(typeface, Typeface.BOLD)
+                setTextColor(Color.rgb(35, 55, 75))
             }
+            val description = TextView(requireContext()).apply {
+                text = subtitle
+                textSize = 12f
+                setTextColor(Color.DKGRAY)
+                setPadding(0, dp(3), 0, 0)
+            }
+            header.addView(heading)
+            header.addView(description)
             options.addView(header)
         }
 
-        addSectionHeader("Gejala pada Daun")
+        addSectionHeader("Kondisi Daun", "Pilih gejala yang terlihat pada daun mangga.")
+
         ExpertSystemData.symptoms.forEach { symptom ->
             val number = symptom.code.removePrefix("G").toInt()
-            if (number == 15) addSectionHeader("Gejala pada Ranting dan Batang")
-
-            val card = MaterialCardView(requireContext()).apply {
-                radius = dp(12).toFloat()
-                cardElevation = dp(1).toFloat()
-                strokeWidth = dp(1)
-                strokeColor = resources.getColor(com.google.android.material.R.color.design_default_color_secondary, null)
-                setCardBackgroundColor(resources.getColor(com.google.android.material.R.color.design_default_color_surface, null))
-                useCompatPadding = true
-                isClickable = true
-                isFocusable = true
+            if (number == 15) {
+                addSectionHeader("Kondisi Ranting dan Batang", "Pilih gejala yang terlihat pada ranting atau batang.")
             }
 
             val checkbox = MaterialCheckBox(requireContext()).apply {
-                // Tampilkan nama gejala saja agar daftar lebih ringkas dan mudah dipindai.
                 text = symptom.name
                 textSize = 14f
-                minHeight = dp(52)
-                setPadding(dp(10), dp(8), dp(10), dp(8))
+                minHeight = dp(54)
+                setPadding(dp(12), dp(8), dp(12), dp(8))
+                setTextColor(Color.rgb(45, 55, 65))
                 setOnCheckedChangeListener { button, checked ->
                     if (checked && selectedCodes.size >= 5) {
                         button.isChecked = false
@@ -83,22 +91,28 @@ class DiagnosisFragment : Fragment() {
                 }
             }
 
-            card.addView(
-                checkbox,
-                ViewGroup.LayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT,
-                    ViewGroup.LayoutParams.WRAP_CONTENT
+            val card = MaterialCardView(requireContext()).apply {
+                radius = dp(12).toFloat()
+                cardElevation = 0f
+                strokeWidth = dp(1)
+                strokeColor = Color.rgb(226, 232, 238)
+                setCardBackgroundColor(Color.WHITE)
+                useCompatPadding = false
+                addView(
+                    checkbox,
+                    ViewGroup.LayoutParams(
+                        ViewGroup.LayoutParams.MATCH_PARENT,
+                        ViewGroup.LayoutParams.WRAP_CONTENT
+                    )
                 )
-            )
-            card.setOnClickListener { checkbox.isChecked = !checkbox.isChecked }
-
-            val params = LinearLayout.LayoutParams(
+            }
+            val cardParams = LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT,
                 LinearLayout.LayoutParams.WRAP_CONTENT
             ).apply {
                 bottomMargin = dp(8)
             }
-            options.addView(card, params)
+            options.addView(card, cardParams)
         }
 
         runButton.setOnClickListener {
@@ -133,9 +147,6 @@ class DiagnosisFragment : Fragment() {
 
         refresh()
     }
-
-    private fun dp(value: Int): Int =
-        (value * resources.displayMetrics.density).toInt()
 
     override fun onDestroyView() {
         selectedCodes.clear()
