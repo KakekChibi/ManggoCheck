@@ -16,62 +16,111 @@ class DiagnosisDetailFragment : Fragment() {
     private var currentHistoryId: String? = null
     private var openedFromHistory = false
 
-    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View =
-        inflater.inflate(R.layout.fragment_diagnosis_detail, container, false)
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View = inflater.inflate(R.layout.fragment_diagnosis_detail, container, false)
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
         currentHistoryId = arguments?.getString("historyId")
         openedFromHistory = arguments?.getBoolean("fromHistory", false) ?: false
-        val record = currentHistoryId?.let { DiagnosisHistoryStore.get(requireContext(), it) }
 
-        val names = record?.diseaseNames
-            ?: arguments?.getStringArrayList("diseaseNames").orEmpty()
-        val descriptions = record?.diseaseDescriptions
-            ?: arguments?.getStringArrayList("diseaseDescriptions").orEmpty()
-        val symptoms = record?.selectedSymptoms
-            ?: arguments?.getStringArrayList("selectedSymptoms").orEmpty()
-
-        view.findViewById<TextView>(R.id.text_diagnosis_summary).text = when {
-            names.isEmpty() -> "Hasil diagnosis belum dapat ditentukan berdasarkan kombinasi gejala yang dipilih. Silakan pilih ulang gejala yang paling sesuai dengan kondisi tanaman."
-            names.size == 1 -> "Berdasarkan gejala yang Anda pilih, hasil diagnosis menunjukkan:"
-            else -> "Terdapat beberapa kemungkinan penyakit berdasarkan gejala yang Anda pilih:"
+        val record = currentHistoryId?.let { historyId ->
+            DiagnosisHistoryStore.get(requireContext(), historyId)
         }
 
-        val resultContainer = view.findViewById<LinearLayout>(R.id.layout_disease_results)
+        val diseaseNames = record?.diseaseNames
+            ?: arguments?.getStringArrayList("diseaseNames").orEmpty()
+
+        val selectedSymptoms = record?.selectedSymptoms
+            ?: arguments?.getStringArrayList("selectedSymptoms").orEmpty()
+
+        val resultContainer =
+            view.findViewById<LinearLayout>(R.id.layout_disease_results)
+
+        // Hanya membersihkan dan mengisi container hasil diagnosis.
+        // Tidak ada lagi layout_diagnosis_explanations karena bagian penjelasan dihapus.
         resultContainer.removeAllViews()
-        names.forEachIndexed { index, name ->
-            val card = TextView(requireContext()).apply {
-                text = name + "\n\n" + descriptions.getOrNull(index).orEmpty()
-                textSize = 16f
-                setTextColor(resources.getColor(android.R.color.black, null))
-                setPadding(20, 20, 20, 20)
-                setBackgroundResource(android.R.drawable.dialog_holo_light_frame)
-            }
-            val params = LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT,
-                LinearLayout.LayoutParams.WRAP_CONTENT
+
+        if (diseaseNames.isEmpty()) {
+            addDiseaseName(
+                resultContainer,
+                "Diagnosis belum dapat ditentukan",
+                isUndetermined = true
             )
-            params.bottomMargin = 12
-            resultContainer.addView(card, params)
+            view.findViewById<TextView>(R.id.text_diagnosis_summary).text =
+                "Kombinasi gejala yang dipilih belum menunjukkan kecocokan dengan penyakit yang tersedia. Silakan pilih ulang gejala yang paling sesuai dengan kondisi tanaman."
+        } else {
+            diseaseNames.forEach { diseaseName ->
+                addDiseaseName(resultContainer, diseaseName)
+            }
+
+            view.findViewById<TextView>(R.id.text_diagnosis_summary).text =
+                if (diseaseNames.size == 1) {
+                    "Berdasarkan gejala yang Anda pilih, kemungkinan penyakit pada tanaman mangga adalah:"
+                } else {
+                    "Berdasarkan gejala yang Anda pilih, terdapat beberapa kemungkinan penyakit:"
+                }
         }
 
         view.findViewById<TextView>(R.id.text_selected_symptoms).text =
-            symptoms.joinToString("\n") { "• $it" }
+            selectedSymptoms.joinToString("\n\n") { "•  $it" }
+                .ifBlank { "Tidak ada gejala yang tersimpan." }
 
-        val backButton = view.findViewById<MaterialButton>(R.id.button_back_history)
-        backButton.text = when {
-            openedFromHistory -> "Riwayat Scan"
-            names.isEmpty() -> "Pilih Ulang Gejala"
-            else -> "Riwayat Scan"
+        // Tombol utama tetap mempertahankan fungsi navigasi aplikasi.
+        val primaryButton =
+            view.findViewById<MaterialButton>(R.id.button_back_history)
+
+        primaryButton.text = when {
+            openedFromHistory -> "Kembali ke Riwayat"
+            diseaseNames.isEmpty() -> "Pilih Ulang Gejala"
+            else -> "Kembali ke Riwayat"
         }
-        backButton.setOnClickListener {
+
+        primaryButton.setOnClickListener {
             when {
-                openedFromHistory || names.isNotEmpty() -> navigateToHistory()
+                openedFromHistory || diseaseNames.isNotEmpty() -> navigateToHistory()
                 else -> navigateToSymptomSelection()
             }
         }
+
+        // Tombol tambahan membuka halaman Library / Daftar Penyakit.
+        view.findViewById<MaterialButton>(R.id.button_disease_list)
+            .setOnClickListener {
+                findNavController().navigate(
+                    R.id.navigation_library,
+                    null,
+                    NavOptions.Builder()
+                        .setLaunchSingleTop(true)
+                        .build()
+                )
+            }
+    }
+
+    private fun addDiseaseName(
+        container: LinearLayout,
+        name: String,
+        isUndetermined: Boolean = false
+    ) {
+        val diseaseNameView = TextView(requireContext()).apply {
+            text = name
+            textSize = if (isUndetermined) 21f else 26f
+            setTextColor(android.graphics.Color.parseColor("#263B20"))
+            setTypeface(null, android.graphics.Typeface.BOLD)
+            setLineSpacing(2f, 1f)
+        }
+
+        val params = LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.MATCH_PARENT,
+            LinearLayout.LayoutParams.WRAP_CONTENT
+        ).apply {
+            bottomMargin = (3 * resources.displayMetrics.density).toInt()
+        }
+
+        container.addView(diseaseNameView, params)
     }
 
     private fun navigateToHistory() {
@@ -86,8 +135,6 @@ class DiagnosisDetailFragment : Fragment() {
     }
 
     private fun navigateToSymptomSelection() {
-        // Remove the result page and open a fresh symptom-selection form.
-        // The previous undetermined result remains saved in diagnosis history.
         findNavController().navigate(
             R.id.navigation_diagnosis_input,
             null,
