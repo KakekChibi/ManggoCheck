@@ -65,4 +65,10 @@
         android:name="com.example.manggocheck.ui.diagnosis.DiagnosisDetailFragment"
         android:label="Hasil Diagnosis"
         tools:layout="@layout/fragment_diagnosis_detail" />
+
+    <fragment
+        android:id="@+id/navigation_disease_info"
+        android:name="com.example.manggocheck.ui.library.DiseaseInfoFragment"
+        android:label="Informasi Penyakit"
+        tools:layout="@layout/fragment_disease_info" />
 </navigation>
