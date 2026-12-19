@@ -22,7 +22,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="5dp"
         android:text="Pilih 4–5 gejala yang terlihat pada daun, ranting, atau batang mangga."
-        android:textColor="?attr/colorOnSurfaceVariant"
+        android:textColor="?attr/colorOnSurface"
         android:textSize="14sp"
         android:lineSpacingExtra="2dp" />
 
@@ -33,7 +33,7 @@
         app:cardCornerRadius="12dp"
         app:cardElevation="0dp"
         app:strokeWidth="1dp"
-        app:strokeColor="?attr/colorOutline"
+        app:strokeColor="?android:attr/textColorSecondary"
         xmlns:app="http://schemas.android.com/apk/res-auto">
 
         <TextView
@@ -73,7 +73,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="4dp"
         android:layout_marginBottom="4dp"
-        android:textColor="?attr/colorOnSurfaceVariant"
+        android:textColor="?attr/colorOnSurface"
         android:textSize="12sp" />
 
     <com.google.android.material.button.MaterialButton
