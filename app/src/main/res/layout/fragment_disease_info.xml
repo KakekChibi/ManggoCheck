@@ -3,57 +3,122 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="#FAFAF2"
     android:fillViewport="true"
+    android:clipToPadding="false"
     tools:context=".ui.library.DiseaseInfoFragment">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="20dp">
+        android:orientation="vertical">
 
-        <TextView
-            android:id="@+id/textDiseaseTitle"
+        <!-- Area gambar sengaja dikosongkan agar foto penyakit dapat ditambahkan kemudian. -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="220dp"
+            android:background="#E8EBDD">
+
+            <ImageView
+                android:id="@+id/imageDisease"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="#E8EBDD"
+                android:contentDescription="Tempat gambar penyakit mangga"
+                android:scaleType="centerCrop"
+                android:src="@drawable/ic_disease_image_placeholder" />
+
+            <ImageButton
+                android:id="@+id/buttonDiseaseBack"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_gravity="top|start"
+                android:layout_margin="16dp"
+                android:background="@drawable/bg_disease_back_button"
+                android:contentDescription="Kembali"
+                android:padding="9dp"
+                android:src="@drawable/ic_arrow_back_disease"
+                android:tint="#FFFFFF" />
+        </FrameLayout>
+
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="20dp"
-            android:textColor="?attr/colorPrimary"
-            android:textSize="24sp"
-            android:textStyle="bold"
-            tools:text="Antraknosa (Anthracnose)" />
+            android:orientation="vertical"
+            android:paddingStart="16dp"
+            android:paddingTop="16dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="28dp">
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="8dp"
-            android:text="Penjelasan Penyakit"
-            android:textSize="18sp"
-            android:textStyle="bold" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_disease_info_card"
+                android:orientation="vertical"
+                android:padding="16dp">
 
-        <TextView
-            android:id="@+id/textDiseaseExplanation"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:lineSpacingExtra="5dp"
-            android:textSize="15sp"
-            tools:text="Penjelasan mengenai penyakit tanaman mangga." />
+                <TextView
+                    android:id="@+id/textDiseaseTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textColor="#263B20"
+                    android:textSize="20sp"
+                    android:textStyle="bold"
+                    tools:text="Sooty Mold (Jamur Jelaga)" />
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:layout_marginBottom="8dp"
-            android:text="Cara Penanganan"
-            android:textSize="18sp"
-            android:textStyle="bold" />
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="Informasi Penyakit  ·  Gejala  ·  Penanganan"
+                    android:textColor="#77836B"
+                    android:textSize="12sp" />
+            </LinearLayout>
 
-        <TextView
-            android:id="@+id/textDiseaseTreatments"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:lineSpacingExtra="5dp"
-            android:textSize="15sp"
-            tools:text="1. Pangkas bagian tanaman yang terinfeksi." />
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="22dp"
+                android:layout_marginBottom="8dp"
+                android:text="Penjelasan"
+                android:textColor="#263B20"
+                android:textSize="17sp"
+                android:textStyle="bold" />
 
+            <TextView
+                android:id="@+id/textDiseaseExplanation"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:lineSpacingExtra="5dp"
+                android:textColor="#3F463A"
+                android:textSize="14sp"
+                tools:text="Penjelasan mengenai penyakit tanaman mangga." />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginTop="20dp"
+                android:layout_marginBottom="18dp"
+                android:background="#E3E5D9" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:text="Penanganan"
+                android:textColor="#263B20"
+                android:textSize="17sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/textDiseaseTreatments"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:lineSpacingExtra="5dp"
+                android:textColor="#3F463A"
+                android:textSize="14sp"
+                tools:text="1. Pangkas bagian tanaman yang terinfeksi." />
+
+        </LinearLayout>
     </LinearLayout>
 </ScrollView>
