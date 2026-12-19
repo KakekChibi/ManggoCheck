@@ -86,7 +86,7 @@ class DiagnosisFragment : Fragment() {
                 radius = dp(12).toFloat()
                 cardElevation = 0f
                 strokeWidth = dp(1)
-                strokeColor = MaterialColors.getColor(options, com.google.android.material.R.attr.colorOutline)
+                strokeColor = MaterialColors.getColor(options, com.google.android.material.R.attr.colorPrimary)
                 setCardBackgroundColor(MaterialColors.getColor(options, com.google.android.material.R.attr.colorSurface))
                 useCompatPadding = false
                 addView(
