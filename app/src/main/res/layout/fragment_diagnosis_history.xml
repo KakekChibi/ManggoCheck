@@ -3,47 +3,69 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:padding="16dp">
+    android:background="#FBF8F3"
+    android:paddingStart="24dp"
+    android:paddingTop="24dp"
+    android:paddingEnd="24dp"
+    android:paddingBottom="12dp">
 
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="Riwayat Diagnosa Gejala"
-        android:textColor="?attr/colorOnSurface"
-        android:textSize="22sp"
+        android:textColor="#1A2419"
+        android:textSize="24sp"
         android:textStyle="bold" />
 
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="6dp"
+        android:layout_marginTop="8dp"
         android:text="Hasil diagnosis yang pernah Anda lakukan tersimpan di sini. Pilih salah satu riwayat untuk melihat detailnya. Untuk melakukan diagnosis baru, buka menu Camera dan pindai daun mangga."
-        android:textColor="?attr/colorOnSurface"
-        android:textSize="14sp" />
+        android:textColor="#5A6658"
+        android:textSize="14sp"
+        android:lineSpacingExtra="3dp" />
 
-    <ScrollView
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_marginTop="12dp"
+        android:layout_marginTop="28dp"
         android:layout_weight="1"
-        android:fillViewport="true">
+        android:orientation="vertical">
 
-        <LinearLayout
-            android:id="@+id/layout_history_items"
+        <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical" />
-    </ScrollView>
+            android:text="Riwayat Terbaru"
+            android:textColor="#1A2419"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="16dp" />
 
-    <TextView
-        android:id="@+id/text_history_empty"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center"
-        android:padding="24dp"
-        android:text="Belum ada riwayat diagnosis. Buka menu Camera untuk memulai pemeriksaan daun mangga."
-        android:textColor="?attr/colorOnSurface"
-        android:textSize="14sp"
-        android:visibility="gone" />
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:clipToPadding="false"
+            android:fillViewport="true">
+
+            <LinearLayout
+                android:id="@+id/layout_history_items"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+        </ScrollView>
+
+        <TextView
+            android:id="@+id/text_history_empty"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:padding="24dp"
+            android:text="Belum ada riwayat diagnosis. Buka menu Camera untuk memulai pemeriksaan daun mangga."
+            android:textColor="#5A6658"
+            android:textSize="14sp"
+            android:visibility="gone" />
+    </LinearLayout>
 
 </LinearLayout>
