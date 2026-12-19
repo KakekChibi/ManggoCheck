@@ -1,9 +1,7 @@
 package com.example.manggocheck.ui.diagnosis
 
-import android.graphics.Color
 import android.graphics.Typeface
 import android.os.Bundle
-import android.util.TypedValue
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -17,6 +15,7 @@ import com.example.manggocheck.R
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.card.MaterialCardView
 import com.google.android.material.checkbox.MaterialCheckBox
+import com.google.android.material.color.MaterialColors
 
 class DiagnosisFragment : Fragment() {
     private val selectedCodes = linkedSetOf<String>()
@@ -53,12 +52,12 @@ class DiagnosisFragment : Fragment() {
                 text = title
                 textSize = 16f
                 setTypeface(typeface, Typeface.BOLD)
-                setTextColor(Color.rgb(35, 55, 75))
+                setTextColor(MaterialColors.getColor(options, com.google.android.material.R.attr.colorPrimary))
             }
             val description = TextView(requireContext()).apply {
                 text = subtitle
                 textSize = 12f
-                setTextColor(Color.DKGRAY)
+                setTextColor(MaterialColors.getColor(options, com.google.android.material.R.attr.colorOnSurfaceVariant))
                 setPadding(0, dp(3), 0, 0)
             }
             header.addView(heading)
@@ -82,7 +81,7 @@ class DiagnosisFragment : Fragment() {
                 textSize = 14f
                 minHeight = dp(54)
                 setPadding(dp(12), dp(8), dp(12), dp(8))
-                setTextColor(Color.rgb(45, 55, 65))
+                setTextColor(MaterialColors.getColor(options, com.google.android.material.R.attr.colorOnSurface))
                 setOnCheckedChangeListener { button, checked ->
                     if (checked && selectedCodes.size >= 5) {
                         button.isChecked = false
@@ -98,8 +97,8 @@ class DiagnosisFragment : Fragment() {
                 radius = dp(12).toFloat()
                 cardElevation = 0f
                 strokeWidth = dp(1)
-                strokeColor = Color.rgb(226, 232, 238)
-                setCardBackgroundColor(Color.WHITE)
+                strokeColor = MaterialColors.getColor(options, com.google.android.material.R.attr.colorOutline)
+                setCardBackgroundColor(MaterialColors.getColor(options, com.google.android.material.R.attr.colorSurface))
                 useCompatPadding = false
                 addView(
                     checkbox,
