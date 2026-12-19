@@ -44,7 +44,7 @@ class DiagnosisDetailFragment : Fragment() {
         resultContainer.removeAllViews()
 
         if (names.isEmpty()) {
-            addDiseaseName(resultContainer, "Diagnosis belum dapat ditentukan")
+            addDiseaseName(resultContainer, "Diagnosis belum dapat ditentukan", isUndetermined = true)
         } else {
             names.forEach { name -> addDiseaseName(resultContainer, name) }
         }
@@ -53,32 +53,39 @@ class DiagnosisDetailFragment : Fragment() {
             symptoms.joinToString("\n\n") { "•  $it" }
                 .ifBlank { "Tidak ada gejala yang tersimpan." }
 
-        val existingButton = view.findViewById<MaterialButton>(R.id.button_back_history)
-        existingButton.text = when {
+        val primaryButton = view.findViewById<MaterialButton>(R.id.button_back_history)
+        primaryButton.text = when {
             openedFromHistory -> "Kembali ke Riwayat"
             names.isEmpty() -> "Pilih Ulang Gejala"
             else -> "Kembali ke Riwayat"
         }
-        existingButton.setOnClickListener {
+        primaryButton.setOnClickListener {
             when {
                 openedFromHistory || names.isNotEmpty() -> navigateToHistory()
                 else -> navigateToSymptomSelection()
             }
         }
 
+        // Tombol ini secara langsung membuka tab/halaman Library yang berisi daftar penyakit.
         view.findViewById<MaterialButton>(R.id.button_disease_list).setOnClickListener {
             findNavController().navigate(
                 R.id.navigation_library,
                 null,
-                NavOptions.Builder().setLaunchSingleTop(true).build()
+                NavOptions.Builder()
+                    .setLaunchSingleTop(true)
+                    .build()
             )
         }
     }
 
-    private fun addDiseaseName(container: LinearLayout, name: String) {
+    private fun addDiseaseName(
+        container: LinearLayout,
+        name: String,
+        isUndetermined: Boolean = false
+    ) {
         val text = TextView(requireContext()).apply {
             this.text = name
-            textSize = 21f
+            textSize = if (isUndetermined) 21f else 26f
             setTextColor(android.graphics.Color.parseColor("#263B20"))
             setTypeface(null, android.graphics.Typeface.BOLD)
             setLineSpacing(dp(2).toFloat(), 1f)
@@ -87,7 +94,7 @@ class DiagnosisDetailFragment : Fragment() {
             LinearLayout.LayoutParams.MATCH_PARENT,
             LinearLayout.LayoutParams.WRAP_CONTENT
         ).apply {
-            bottomMargin = dp(4)
+            bottomMargin = dp(3)
         }
         container.addView(text, params)
     }
