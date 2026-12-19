@@ -1,6 +1,7 @@
 package com.example.manggocheck.ui.diagnosis
 
 import android.os.Bundle
+import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -44,9 +45,11 @@ class DiagnosisHistoryFragment : Fragment() {
 
         records.forEach { record ->
             val card = MaterialCardView(requireContext()).apply {
-                radius = 18f
-                cardElevation = 2f
-                strokeWidth = 1
+                radius = dp(20).toFloat()
+                cardElevation = dp(1).toFloat()
+                strokeWidth = dp(1)
+                strokeColor = android.graphics.Color.parseColor("#E8E3DB")
+                setCardBackgroundColor(android.graphics.Color.WHITE)
                 isClickable = true
                 isFocusable = true
                 setOnClickListener {
@@ -60,31 +63,76 @@ class DiagnosisHistoryFragment : Fragment() {
 
             val content = LinearLayout(requireContext()).apply {
                 orientation = LinearLayout.VERTICAL
-                setPadding(18, 16, 18, 14)
+                setPadding(dp(12), dp(12), dp(12), dp(12))
+            }
+
+            val topRow = LinearLayout(requireContext()).apply {
+                orientation = LinearLayout.HORIZONTAL
+                gravity = Gravity.CENTER_VERTICAL
+            }
+
+            // Placeholder gambar agar foto hasil pemeriksaan dapat ditambahkan kemudian.
+            val thumbnail = TextView(requireContext()).apply {
+                layoutParams = LinearLayout.LayoutParams(dp(64), dp(64))
+                gravity = Gravity.CENTER
+                text = "🌿"
+                textSize = 25f
+                setTextColor(android.graphics.Color.parseColor("#78836F"))
+                background = android.graphics.drawable.GradientDrawable().apply {
+                    setColor(android.graphics.Color.parseColor("#EEF1E8"))
+                    cornerRadius = dp(12).toFloat()
+                }
+            }
+            topRow.addView(thumbnail)
+
+            val textColumn = LinearLayout(requireContext()).apply {
+                orientation = LinearLayout.VERTICAL
+                setPadding(dp(14), 0, dp(6), 0)
+                layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
             }
 
             val diseaseText = TextView(requireContext()).apply {
                 text = record.diseaseNames.takeIf { it.isNotEmpty() }?.joinToString(", ")
                     ?: "Diagnosis belum dapat ditentukan"
-                textSize = 17f
-                setTextColor(resources.getColor(com.google.android.material.R.color.design_default_color_primary, null))
+                textSize = 15f
+                setTextColor(android.graphics.Color.parseColor("#1A2419"))
                 setTypeface(null, android.graphics.Typeface.BOLD)
+                maxLines = 2
             }
-            content.addView(diseaseText)
+            textColumn.addView(diseaseText)
 
             val dateText = TextView(requireContext()).apply {
-                text = SimpleDateFormat("dd MMMM yyyy, HH:mm", Locale("id", "ID"))
+                text = SimpleDateFormat("dd MMM yyyy • HH:mm", Locale("id", "ID"))
                     .format(Date(record.timestamp))
-                textSize = 13f
-                setPadding(0, 6, 0, 0)
+                textSize = 12f
+                setTextColor(android.graphics.Color.parseColor("#5A6658"))
+                setPadding(0, dp(5), 0, 0)
             }
-            content.addView(dateText)
+            textColumn.addView(dateText)
+            topRow.addView(textColumn)
+
+            val isFound = record.diseaseNames.isNotEmpty()
+            val statusBadge = TextView(requireContext()).apply {
+                text = if (isFound) "Ditemukan" else "Belum\nditemukan"
+                textSize = 10f
+                setTypeface(null, android.graphics.Typeface.BOLD)
+                gravity = Gravity.CENTER
+                setPadding(dp(8), dp(5), dp(8), dp(5))
+                setTextColor(android.graphics.Color.parseColor(if (isFound) "#388E3C" else "#B26A00"))
+                background = android.graphics.drawable.GradientDrawable().apply {
+                    setColor(android.graphics.Color.parseColor(if (isFound) "#E8F5E9" else "#FFF3E0"))
+                    cornerRadius = dp(20).toFloat()
+                }
+            }
+            topRow.addView(statusBadge)
+            content.addView(topRow)
 
             val symptomText = TextView(requireContext()).apply {
                 text = "Gejala: " + record.selectedSymptoms.take(3).joinToString(", ") +
                     if (record.selectedSymptoms.size > 3) " dan lainnya" else ""
-                textSize = 13f
-                setPadding(0, 8, 0, 8)
+                textSize = 12f
+                setTextColor(android.graphics.Color.parseColor("#5A6658"))
+                setPadding(0, dp(12), 0, dp(4))
             }
             content.addView(symptomText)
 
@@ -95,6 +143,11 @@ class DiagnosisHistoryFragment : Fragment() {
             ).apply {
                 text = "Hapus riwayat"
                 isAllCaps = false
+                textSize = 12f
+                setTextColor(android.graphics.Color.parseColor("#2E7D32"))
+                strokeColor = android.content.res.ColorStateList.valueOf(
+                    android.graphics.Color.parseColor("#C8D8C4")
+                )
                 setOnClickListener {
                     AlertDialog.Builder(requireContext())
                         .setTitle("Hapus riwayat diagnosis?")
@@ -113,8 +166,11 @@ class DiagnosisHistoryFragment : Fragment() {
             val params = LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT,
                 LinearLayout.LayoutParams.WRAP_CONTENT
-            ).apply { bottomMargin = 14 }
+            ).apply { bottomMargin = dp(12) }
             container.addView(card, params)
         }
     }
+
+    private fun dp(value: Int): Int =
+        (value * resources.displayMetrics.density).toInt()
 }
