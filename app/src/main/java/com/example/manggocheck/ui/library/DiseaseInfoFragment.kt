@@ -116,10 +116,6 @@ Lapisan hitam tersebut dapat menutupi permukaan daun sehingga mengurangi penerim
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        binding.buttonDiseaseBack.setOnClickListener {
-            findNavController().navigateUp()
-        }
-
         val diseaseName = arguments?.getString("diseaseName").orEmpty()
         val info = diseaseInformation[diseaseName]
 

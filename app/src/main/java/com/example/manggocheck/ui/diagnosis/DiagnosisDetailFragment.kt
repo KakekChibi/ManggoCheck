@@ -62,9 +62,9 @@ class DiagnosisDetailFragment : Fragment() {
 
         val backButton = view.findViewById<MaterialButton>(R.id.button_back_history)
         backButton.text = when {
-            openedFromHistory -> "Kembali ke Riwayat"
+            openedFromHistory -> "Riwayat Scan"
             names.isEmpty() -> "Pilih Ulang Gejala"
-            else -> "Kembali ke Riwayat"
+            else -> "Riwayat Scan"
         }
         backButton.setOnClickListener {
             when {

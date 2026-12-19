@@ -28,17 +28,6 @@
                 android:scaleType="centerCrop"
                 android:src="@drawable/ic_disease_image_placeholder" />
 
-            <ImageButton
-                android:id="@+id/buttonDiseaseBack"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:layout_gravity="top|start"
-                android:layout_margin="16dp"
-                android:background="@drawable/bg_disease_back_button"
-                android:contentDescription="Kembali"
-                android:padding="9dp"
-                android:src="@drawable/ic_arrow_back_disease"
-                android:tint="#FFFFFF" />
         </FrameLayout>
 
         <LinearLayout
