@@ -73,6 +73,9 @@ class DiagnosisFragment : Fragment() {
             if (number == 15) {
                 addSectionHeader("Kondisi Ranting dan Batang", "Pilih gejala yang terlihat pada ranting atau batang.")
             }
+            if (number == 22) {
+                addSectionHeader("Kondisi Daun", "Pilih gejala yang terlihat pada daun mangga.")
+            }
 
             val checkbox = MaterialCheckBox(requireContext()).apply {
                 text = symptom.name
