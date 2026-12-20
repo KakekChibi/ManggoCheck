@@ -3,6 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="#FAFAF3"
     android:fillViewport="true">
 
     <LinearLayout
@@ -17,13 +18,14 @@
             android:text="MangoCheck"
             android:textSize="26sp"
             android:textStyle="bold"
-            android:textColor="#245B32" />
+            android:textColor="#1B2E0F" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="6dp"
             android:text="Sistem Informasi Kesehatan Daun Mangga"
+            android:textColor="#556B2F"
             android:textSize="14sp" />
 
         <TextView
@@ -31,9 +33,9 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="28dp"
             android:padding="20dp"
-            android:background="#E8F3E9"
+            android:background="#2E7D32"
             android:text="Selamat Datang!\nKenali kondisi daun mangga dan temukan informasi penyakitnya dengan mudah."
-            android:textColor="#245B32"
+            android:textColor="#FFFFFF"
             android:textSize="17sp"
             android:lineSpacingExtra="5dp" />
 
@@ -43,6 +45,7 @@
             android:layout_marginTop="28dp"
             android:layout_marginBottom="14dp"
             android:text="Menu Utama"
+            android:textColor="#1B2E0F"
             android:textSize="20sp"
             android:textStyle="bold" />
 
@@ -51,8 +54,11 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="12dp"
-            app:cardCornerRadius="12dp"
-            app:cardElevation="2dp"
+            app:cardBackgroundColor="#FFFFFF"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="1dp"
+            app:rippleColor="#DDE8D5"
+            app:strokeColor="#E9E8DF"
             app:strokeWidth="1dp">
 
             <LinearLayout
@@ -65,6 +71,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="☘ Daftar Gejala"
+                    android:textColor="#293A22"
                     android:textSize="18sp"
                     android:textStyle="bold" />
 
@@ -73,6 +80,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="6dp"
                     android:text="Kenali berbagai perubahan dan tanda pada daun mangga."
+                    android:textColor="#737B61"
                     android:textSize="14sp" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
@@ -82,8 +90,11 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="12dp"
-            app:cardCornerRadius="12dp"
-            app:cardElevation="2dp"
+            app:cardBackgroundColor="#FFFFFF"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="1dp"
+            app:rippleColor="#DDE8D5"
+            app:strokeColor="#E9E8DF"
             app:strokeWidth="1dp">
 
             <LinearLayout
@@ -96,6 +107,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="🔍 Diagnosa Gejala"
+                    android:textColor="#293A22"
                     android:textSize="18sp"
                     android:textStyle="bold" />
 
@@ -104,6 +116,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="6dp"
                     android:text="Lihat kembali hasil diagnosis yang pernah dilakukan dan kelola riwayatnya."
+                    android:textColor="#737B61"
                     android:textSize="14sp" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
@@ -113,8 +126,11 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="20dp"
-            app:cardCornerRadius="12dp"
-            app:cardElevation="2dp"
+            app:cardBackgroundColor="#FFFFFF"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="1dp"
+            app:rippleColor="#DDE8D5"
+            app:strokeColor="#E9E8DF"
             app:strokeWidth="1dp">
 
             <LinearLayout
@@ -127,6 +143,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="ⓘ Tentang Aplikasi"
+                    android:textColor="#293A22"
                     android:textSize="18sp"
                     android:textStyle="bold" />
 
@@ -135,6 +152,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="6dp"
                     android:text="Informasi mengenai aplikasi MangoCheck."
+                    android:textColor="#737B61"
                     android:textSize="14sp" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
