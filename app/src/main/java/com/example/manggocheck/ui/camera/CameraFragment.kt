@@ -69,6 +69,8 @@ class CameraFragment : Fragment() {
 
     private fun showInitialState() {
         _binding?.let { current ->
+            current.textCameraTitle.visibility = View.VISIBLE
+            current.textCameraSubtitle.visibility = View.VISIBLE
             current.imagePreview.visibility = View.GONE
             current.emptyPreviewContent.visibility = View.VISIBLE
             current.textImageStatus.visibility = View.GONE
@@ -100,10 +102,12 @@ class CameraFragment : Fragment() {
     }
 
     private fun displaySelectedImage(uri: Uri, message: String) {
+        binding.textCameraTitle.visibility = View.GONE
+        binding.textCameraSubtitle.visibility = View.GONE
         binding.imagePreview.setImageURI(uri)
         binding.imagePreview.visibility = View.VISIBLE
         binding.emptyPreviewContent.visibility = View.GONE
-        binding.textImageStatusLabel.text = message
+        binding.textImageStatusLabel.text = "Identifikasi selesai"
         binding.textImageStatus.visibility = View.VISIBLE
         binding.cardInitialInfo.visibility = View.GONE
         binding.cardScanResult.visibility = View.GONE
@@ -155,7 +159,7 @@ class CameraFragment : Fragment() {
                     result.isUnhealthyMango -> {
                         resultTitle = "Daun Mangga Tidak Sehat"
                         resultMessage =
-                            "Lanjutkan pemeriksaan melalui diagnosis gejala untuk mengetahui kemungkinan penyakit pada tanaman mangga."
+                            "Lanjutkan pemeriksaan melalui diagnosis gejala."
                         isWarning = true
                     }
                     else -> {
