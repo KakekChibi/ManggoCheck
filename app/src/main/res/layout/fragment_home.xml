@@ -57,7 +57,7 @@
             app:cardBackgroundColor="@color/white"
             app:cardCornerRadius="16dp"
             app:cardElevation="1dp"
-            app:rippleColor="#DDE8D5"
+            app:rippleColor="@color/mango_light_green"
             app:strokeColor="@color/mango_card_border"
             app:strokeWidth="1dp">
 
@@ -93,7 +93,7 @@
             app:cardBackgroundColor="@color/white"
             app:cardCornerRadius="16dp"
             app:cardElevation="1dp"
-            app:rippleColor="#DDE8D5"
+            app:rippleColor="@color/mango_light_green"
             app:strokeColor="@color/mango_card_border"
             app:strokeWidth="1dp">
 
@@ -129,7 +129,7 @@
             app:cardBackgroundColor="@color/white"
             app:cardCornerRadius="16dp"
             app:cardElevation="1dp"
-            app:rippleColor="#DDE8D5"
+            app:rippleColor="@color/mango_light_green"
             app:strokeColor="@color/mango_card_border"
             app:strokeWidth="1dp">
 
