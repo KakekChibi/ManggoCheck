@@ -176,7 +176,7 @@ class CameraFragment : Fragment() {
                         current.textClassificationResult.text = resultMessage
                         current.textResultLabel.setBackgroundResource(
                             if (isWarning) R.drawable.bg_result_warning
-                            else R.drawable.bg_camera_info
+                            else R.drawable.bg_result_success
                         )
                         current.textResultLabel.setTextColor(
                             requireContext().getColor(
