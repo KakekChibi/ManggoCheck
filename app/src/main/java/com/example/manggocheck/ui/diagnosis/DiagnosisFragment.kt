@@ -15,7 +15,6 @@ import com.example.manggocheck.R
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.card.MaterialCardView
 import com.google.android.material.checkbox.MaterialCheckBox
-import com.google.android.material.color.MaterialColors
 
 class DiagnosisFragment : Fragment() {
     private val selectedCodes = linkedSetOf<String>()
@@ -24,6 +23,9 @@ class DiagnosisFragment : Fragment() {
         inflater.inflate(R.layout.fragment_diagnosis, container, false)
 
     private fun dp(value: Int): Int = (value * resources.displayMetrics.density).toInt()
+
+    private fun color(resourceId: Int): Int =
+        requireContext().getColor(resourceId)
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -48,7 +50,7 @@ class DiagnosisFragment : Fragment() {
                 text = title
                 textSize = 16f
                 setTypeface(typeface, Typeface.BOLD)
-                setTextColor(MaterialColors.getColor(options, com.google.android.material.R.attr.colorPrimary))
+                setTextColor(color(R.color.mango_green))
                 setPadding(0, dp(18), 0, dp(8))
             }
             options.addView(heading)
@@ -70,7 +72,17 @@ class DiagnosisFragment : Fragment() {
                 textSize = 14f
                 minHeight = dp(54)
                 setPadding(dp(12), dp(8), dp(12), dp(8))
-                setTextColor(MaterialColors.getColor(options, com.google.android.material.R.attr.colorOnSurface))
+                setTextColor(color(R.color.mango_dark_green))
+                buttonTintList = android.content.res.ColorStateList(
+                    arrayOf(
+                        intArrayOf(android.R.attr.state_checked),
+                        intArrayOf()
+                    ),
+                    intArrayOf(
+                        color(R.color.mango_green),
+                        color(R.color.mango_olive)
+                    )
+                )
                 setOnCheckedChangeListener { button, checked ->
                     if (checked && selectedCodes.size >= 5) {
                         button.isChecked = false
@@ -86,8 +98,8 @@ class DiagnosisFragment : Fragment() {
                 radius = dp(12).toFloat()
                 cardElevation = 0f
                 strokeWidth = dp(1)
-                strokeColor = MaterialColors.getColor(options, com.google.android.material.R.attr.colorPrimary)
-                setCardBackgroundColor(MaterialColors.getColor(options, com.google.android.material.R.attr.colorSurface))
+                strokeColor = color(R.color.mango_card_border)
+                setCardBackgroundColor(color(R.color.white))
                 useCompatPadding = false
                 addView(
                     checkbox,
