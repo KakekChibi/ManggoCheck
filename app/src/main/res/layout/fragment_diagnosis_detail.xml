@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#FAF9F2"
+    android:background="@color/mango_background"
     android:fillViewport="true"
     android:clipToPadding="false">
 
@@ -16,14 +16,14 @@
         <FrameLayout
             android:layout_width="match_parent"
             android:layout_height="220dp"
-            android:background="#E8EBDD">
+            android:background="@color/mango_light_green">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
                 android:text="Foto hasil pemeriksaan"
-                android:textColor="#78836F"
+                android:textColor="@color/mango_olive"
                 android:textSize="13sp" />
         </FrameLayout>
 
@@ -39,7 +39,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="HASIL DIAGNOSIS"
-                android:textColor="#718064"
+                android:textColor="@color/mango_olive"
                 android:textSize="12sp"
                 android:letterSpacing="0.08"
                 android:textStyle="bold" />
@@ -57,7 +57,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:textColor="#68745F"
+                android:textColor="@color/mango_olive"
                 android:textSize="13sp"
                 android:lineSpacingExtra="3dp" />
 
@@ -65,7 +65,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
                 android:layout_marginTop="22dp"
-                android:background="#E5E7DC" />
+                android:background="@color/mango_card_border" />
 
             <TextView
                 android:layout_width="match_parent"
@@ -73,7 +73,7 @@
                 android:layout_marginTop="22dp"
                 android:layout_marginBottom="10dp"
                 android:text="Gejala yang Anda pilih"
-                android:textColor="#263B20"
+                android:textColor="@color/mango_dark_green"
                 android:textSize="16sp"
                 android:textStyle="bold" />
 
@@ -81,9 +81,9 @@
                 android:id="@+id/text_selected_symptoms"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="#F0F1E9"
+                android:background="@color/mango_light_green"
                 android:padding="16dp"
-                android:textColor="#586451"
+                android:textColor="@color/mango_olive"
                 android:textSize="13sp"
                 android:lineSpacingExtra="6dp" />
 
@@ -92,7 +92,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
                 android:text="Catatan: hasil diagnosis merupakan perkiraan berdasarkan gejala yang dipilih dan basis pengetahuan aplikasi. Untuk memastikan kondisi tanaman, lakukan pemeriksaan lebih lanjut."
-                android:textColor="#78836F"
+                android:textColor="@color/mango_olive"
                 android:textSize="12sp"
                 android:lineSpacingExtra="3dp" />
 
@@ -116,9 +116,9 @@
                 android:minHeight="48dp"
                 android:text="Lihat Daftar Penyakit"
                 android:textAllCaps="false"
-                android:textColor="#2E7D32"
+                android:textColor="@color/mango_green"
                 app:cornerRadius="10dp"
-                app:strokeColor="#2E7D32" />
+                app:strokeColor="@color/mango_green" />
 
         </LinearLayout>
     </LinearLayout>
