@@ -3,7 +3,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#FAFAF2"
+    android:background="@color/mango_background"
     android:fillViewport="true"
     android:clipToPadding="false"
     tools:context=".ui.library.DiseaseInfoFragment">
@@ -17,17 +17,28 @@
         <FrameLayout
             android:layout_width="match_parent"
             android:layout_height="220dp"
-            android:background="#E8EBDD">
+            android:background="@color/mango_light_green">
 
             <ImageView
                 android:id="@+id/imageDisease"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:background="#E8EBDD"
+                android:background="@color/mango_light_green"
                 android:contentDescription="Tempat gambar penyakit mangga"
                 android:scaleType="centerCrop"
                 android:src="@drawable/ic_disease_image_placeholder" />
 
+            <ImageButton
+                android:id="@+id/buttonDiseaseBack"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_gravity="top|start"
+                android:layout_margin="16dp"
+                android:background="@drawable/bg_disease_back_button"
+                android:contentDescription="Kembali"
+                android:padding="9dp"
+                android:src="@drawable/ic_arrow_back_disease"
+                android:tint="@color/white" />
         </FrameLayout>
 
         <LinearLayout
@@ -50,7 +61,7 @@
                     android:id="@+id/textDiseaseTitle"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:textColor="#263B20"
+                    android:textColor="@color/mango_dark_green"
                     android:textSize="20sp"
                     android:textStyle="bold"
                     tools:text="Sooty Mold (Jamur Jelaga)" />
@@ -60,7 +71,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
                     android:text="Informasi Penyakit  ·  Gejala  ·  Penanganan"
-                    android:textColor="#77836B"
+                    android:textColor="@color/mango_olive"
                     android:textSize="12sp" />
             </LinearLayout>
 
@@ -70,7 +81,7 @@
                 android:layout_marginTop="22dp"
                 android:layout_marginBottom="8dp"
                 android:text="Penjelasan"
-                android:textColor="#263B20"
+                android:textColor="@color/mango_dark_green"
                 android:textSize="17sp"
                 android:textStyle="bold" />
 
@@ -79,7 +90,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:lineSpacingExtra="5dp"
-                android:textColor="#3F463A"
+                android:textColor="@color/mango_dark_green"
                 android:textSize="14sp"
                 tools:text="Penjelasan mengenai penyakit tanaman mangga." />
 
@@ -88,14 +99,14 @@
                 android:layout_height="1dp"
                 android:layout_marginTop="20dp"
                 android:layout_marginBottom="18dp"
-                android:background="#E3E5D9" />
+                android:background="@color/mango_card_border" />
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="8dp"
                 android:text="Penanganan"
-                android:textColor="#263B20"
+                android:textColor="@color/mango_dark_green"
                 android:textSize="17sp"
                 android:textStyle="bold" />
 
@@ -104,7 +115,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:lineSpacingExtra="5dp"
-                android:textColor="#3F463A"
+                android:textColor="@color/mango_dark_green"
                 android:textSize="14sp"
                 tools:text="1. Pangkas bagian tanaman yang terinfeksi." />
 

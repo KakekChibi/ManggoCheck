@@ -6,7 +6,8 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fillViewport="true"
-    tools:context=".ui.camera.CameraFragment">
+    tools:context=".ui.camera.CameraFragment"
+    android:background="@color/mango_background">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -35,7 +36,7 @@
             android:layout_width="match_parent"
             android:layout_height="300dp"
             android:layout_marginTop="20dp"
-            android:background="#EEEEEE"
+            android:background="@color/mango_light_green"
             android:contentDescription="Pratinjau foto daun mangga"
             android:scaleType="centerCrop"
             android:src="@android:drawable/ic_menu_camera" />
@@ -55,7 +56,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:background="#F1F5F1"
+            android:background="@color/mango_light_green"
             android:padding="16dp"
             android:text="Hasil identifikasi akan ditampilkan di sini."
             android:textColor="?attr/colorOnSurface"

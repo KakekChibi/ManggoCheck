@@ -108,7 +108,7 @@ class DiagnosisDetailFragment : Fragment() {
         val diseaseNameView = TextView(requireContext()).apply {
             text = name
             textSize = if (isUndetermined) 21f else 26f
-            setTextColor(android.graphics.Color.parseColor("#263B20"))
+            setTextColor(requireContext().getColor(R.color.mango_dark_green))
             setTypeface(null, android.graphics.Typeface.BOLD)
             setLineSpacing(2f, 1f)
         }
