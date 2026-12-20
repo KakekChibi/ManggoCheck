@@ -33,23 +33,52 @@ class CameraFragment : Fragment() {
             if (success) {
                 cameraImageUri?.let { displaySelectedImage(it, "Foto berhasil diambil") }
             } else {
-                _binding?.textImageStatus?.text = "Pengambilan foto dibatalkan"
+                _binding?.let {
+                    it.textImageStatusLabel.text = "Pengambilan foto dibatalkan"
+                    it.textImageStatus.visibility = View.VISIBLE
+                }
             }
         }
 
-    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View {
         _binding = FragmentCameraBinding.inflate(inflater, container, false)
         return binding.root
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        binding.buttonChooseGallery.setOnClickListener { galleryLauncher.launch("image/*") }
+
+        binding.buttonChooseGallery.setOnClickListener {
+            galleryLauncher.launch("image/*")
+        }
         binding.buttonTakePhoto.setOnClickListener { openCamera() }
+        binding.buttonChooseGalleryAgain.setOnClickListener {
+            galleryLauncher.launch("image/*")
+        }
+        binding.buttonTakePhotoAgain.setOnClickListener { openCamera() }
         binding.buttonOpenDiagnosis.setOnClickListener {
             findNavController().navigate(R.id.action_camera_to_diagnosis)
         }
-        binding.buttonOpenDiagnosis.visibility = View.GONE
+
+        showInitialState()
+    }
+
+    private fun showInitialState() {
+        _binding?.let { current ->
+            current.textCameraTitle.visibility = View.VISIBLE
+            current.textCameraSubtitle.visibility = View.VISIBLE
+            current.imagePreview.visibility = View.GONE
+            current.emptyPreviewContent.visibility = View.VISIBLE
+            current.textImageStatus.visibility = View.GONE
+            current.cardInitialInfo.visibility = View.VISIBLE
+            current.cardScanResult.visibility = View.GONE
+            current.layoutInitialActions.visibility = View.VISIBLE
+            current.layoutResultActions.visibility = View.GONE
+        }
     }
 
     private fun openCamera() {
@@ -64,14 +93,26 @@ class CameraFragment : Fragment() {
             )
             cameraLauncher.launch(cameraImageUri)
         } catch (exception: Exception) {
-            binding.textImageStatus.text = "Tidak dapat membuka kamera: ${exception.localizedMessage}"
+            _binding?.let { current ->
+                current.textImageStatusLabel.text =
+                    "Tidak dapat membuka kamera: ${exception.localizedMessage}"
+                current.textImageStatus.visibility = View.VISIBLE
+            }
         }
     }
 
     private fun displaySelectedImage(uri: Uri, message: String) {
+        binding.textCameraTitle.visibility = View.GONE
+        binding.textCameraSubtitle.visibility = View.GONE
         binding.imagePreview.setImageURI(uri)
-        binding.textImageStatus.text = message
-        binding.textClassificationResult.text = "Sedang mengidentifikasi gambar..."
+        binding.imagePreview.visibility = View.VISIBLE
+        binding.emptyPreviewContent.visibility = View.GONE
+        binding.textImageStatusLabel.text = "Identifikasi selesai"
+        binding.textImageStatus.visibility = View.VISIBLE
+        binding.cardInitialInfo.visibility = View.GONE
+        binding.cardScanResult.visibility = View.GONE
+        binding.layoutInitialActions.visibility = View.GONE
+        binding.layoutResultActions.visibility = View.VISIBLE
         binding.buttonOpenDiagnosis.visibility = View.GONE
         classifyImage(uri)
     }
@@ -80,30 +121,73 @@ class CameraFragment : Fragment() {
         val appContext = requireContext().applicationContext
         inferenceExecutor.execute {
             try {
-                val bitmap = appContext.contentResolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it) }
+                val bitmap = appContext.contentResolver.openInputStream(uri)
+                    ?.use { BitmapFactory.decodeStream(it) }
                     ?: throw IllegalArgumentException("Gambar tidak dapat dibaca.")
+
                 val result = try {
-                    val helper = classifierHelper ?: ImageClassifierHelper(appContext).also { classifierHelper = it }
+                    val helper = classifierHelper
+                        ?: ImageClassifierHelper(appContext).also { classifierHelper = it }
                     helper.classify(bitmap)
                 } finally {
                     bitmap.recycle()
                 }
 
-                val confidence = String.format(Locale.getDefault(), "%.2f%%", result.confidence * 100f)
-                val message = when {
-                    !result.isMango ->
-                        "Gambar terdeteksi sebagai ${result.label}. Gambar tersebut bukan daun mangga. Silakan pilih foto daun mangga."
-                    result.isHealthyMango ->
-                        "Hasil identifikasi: DAUN MANGGA SEHAT\nKeyakinan model: $confidence"
-                    result.isUnhealthyMango ->
-                        "Hasil identifikasi: DAUN MANGGA TIDAK SEHAT\nKeyakinan model: $confidence\n\nLanjutkan pemeriksaan melalui diagnosis gejala."
-                    else -> "Model tidak dapat menentukan kelas gambar."
+                val confidence = String.format(
+                    Locale.getDefault(),
+                    "%.2f%%",
+                    result.confidence * 100f
+                )
+
+                val resultTitle: String
+                val resultMessage: String
+                val isWarning: Boolean
+
+                when {
+                    !result.isMango -> {
+                        resultTitle = "Bukan Daun Mangga"
+                        resultMessage =
+                            "Gambar terdeteksi sebagai ${result.label}. Silakan ambil foto atau pilih gambar daun mangga untuk melanjutkan identifikasi."
+                        isWarning = true
+                    }
+                    result.isHealthyMango -> {
+                        resultTitle = "Daun Mangga Sehat"
+                        resultMessage =
+                            "Daun mangga teridentifikasi dalam kondisi sehat. Tetap lakukan pemantauan tanaman secara berkala."
+                        isWarning = false
+                    }
+                    result.isUnhealthyMango -> {
+                        resultTitle = "Daun Mangga Tidak Sehat"
+                        resultMessage =
+                            "Lanjutkan pemeriksaan melalui diagnosis gejala."
+                        isWarning = true
+                    }
+                    else -> {
+                        resultTitle = "Hasil Belum Dapat Ditentukan"
+                        resultMessage =
+                            "Model belum dapat menentukan kondisi gambar. Silakan gunakan foto daun mangga yang lebih jelas."
+                        isWarning = true
+                    }
                 }
 
                 activity?.runOnUiThread {
                     _binding?.let { current ->
-                        current.textImageStatus.text = "Identifikasi selesai"
-                        current.textClassificationResult.text = message
+                        current.textImageStatusLabel.text = "Identifikasi selesai"
+                        current.textResultLabel.text = resultTitle
+                        current.textConfidence.text =
+                            confidence.replace(".", ",") + "\nkeyakinan"
+                        current.textClassificationResult.text = resultMessage
+                        current.textResultLabel.setBackgroundResource(
+                            if (isWarning) R.drawable.bg_result_warning
+                            else R.drawable.bg_result_success
+                        )
+                        current.textResultLabel.setTextColor(
+                            requireContext().getColor(
+                                if (isWarning) R.color.mango_olive
+                                else R.color.mango_dark_green
+                            )
+                        )
+                        current.cardScanResult.visibility = View.VISIBLE
                         current.buttonOpenDiagnosis.visibility =
                             if (result.isUnhealthyMango) View.VISIBLE else View.GONE
                     }
@@ -111,9 +195,12 @@ class CameraFragment : Fragment() {
             } catch (exception: Exception) {
                 activity?.runOnUiThread {
                     _binding?.let { current ->
-                        current.textImageStatus.text = "Identifikasi gagal"
+                        current.textImageStatusLabel.text = "Identifikasi gagal"
+                        current.textResultLabel.text = "Gambar tidak dapat diproses"
+                        current.textConfidence.text = "--\nkeyakinan"
                         current.textClassificationResult.text =
                             "Terjadi kesalahan saat memproses gambar: ${exception.localizedMessage}"
+                        current.cardScanResult.visibility = View.VISIBLE
                         current.buttonOpenDiagnosis.visibility = View.GONE
                     }
                 }
