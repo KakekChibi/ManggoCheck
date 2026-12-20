@@ -48,8 +48,8 @@ class DiagnosisHistoryFragment : Fragment() {
                 radius = dp(20).toFloat()
                 cardElevation = dp(1).toFloat()
                 strokeWidth = dp(1)
-                strokeColor = android.graphics.Color.parseColor("#E8E3DB")
-                setCardBackgroundColor(android.graphics.Color.WHITE)
+                strokeColor = requireContext().getColor(R.color.mango_card_border)
+                setCardBackgroundColor(requireContext().getColor(R.color.white))
                 isClickable = true
                 isFocusable = true
                 setOnClickListener {
@@ -77,9 +77,9 @@ class DiagnosisHistoryFragment : Fragment() {
                 gravity = Gravity.CENTER
                 text = "🌿"
                 textSize = 25f
-                setTextColor(android.graphics.Color.parseColor("#78836F"))
+                setTextColor(requireContext().getColor(R.color.mango_olive))
                 background = android.graphics.drawable.GradientDrawable().apply {
-                    setColor(android.graphics.Color.parseColor("#EEF1E8"))
+                    setColor(requireContext().getColor(R.color.mango_light_green))
                     cornerRadius = dp(12).toFloat()
                 }
             }
@@ -95,7 +95,7 @@ class DiagnosisHistoryFragment : Fragment() {
                 text = record.diseaseNames.takeIf { it.isNotEmpty() }?.joinToString(", ")
                     ?: "Diagnosis belum dapat ditentukan"
                 textSize = 15f
-                setTextColor(android.graphics.Color.parseColor("#1A2419"))
+                setTextColor(requireContext().getColor(R.color.mango_dark_green))
                 setTypeface(null, android.graphics.Typeface.BOLD)
                 maxLines = 2
             }
@@ -105,7 +105,7 @@ class DiagnosisHistoryFragment : Fragment() {
                 text = SimpleDateFormat("dd MMM yyyy • HH:mm", Locale("id", "ID"))
                     .format(Date(record.timestamp))
                 textSize = 12f
-                setTextColor(android.graphics.Color.parseColor("#5A6658"))
+                setTextColor(requireContext().getColor(R.color.mango_olive))
                 setPadding(0, dp(5), 0, 0)
             }
             textColumn.addView(dateText)
@@ -118,9 +118,9 @@ class DiagnosisHistoryFragment : Fragment() {
                 setTypeface(null, android.graphics.Typeface.BOLD)
                 gravity = Gravity.CENTER
                 setPadding(dp(8), dp(5), dp(8), dp(5))
-                setTextColor(android.graphics.Color.parseColor(if (isFound) "#388E3C" else "#B26A00"))
+                setTextColor(requireContext().getColor(if (isFound) R.color.mango_green else R.color.mango_olive))
                 background = android.graphics.drawable.GradientDrawable().apply {
-                    setColor(android.graphics.Color.parseColor(if (isFound) "#E8F5E9" else "#FFF3E0"))
+                    setColor(requireContext().getColor(R.color.mango_light_green))
                     cornerRadius = dp(20).toFloat()
                 }
             }
@@ -131,7 +131,7 @@ class DiagnosisHistoryFragment : Fragment() {
                 text = "Gejala: " + record.selectedSymptoms.take(3).joinToString(", ") +
                     if (record.selectedSymptoms.size > 3) " dan lainnya" else ""
                 textSize = 12f
-                setTextColor(android.graphics.Color.parseColor("#5A6658"))
+                setTextColor(requireContext().getColor(R.color.mango_olive))
                 setPadding(0, dp(12), 0, dp(4))
             }
             content.addView(symptomText)
@@ -144,9 +144,9 @@ class DiagnosisHistoryFragment : Fragment() {
                 text = "Hapus riwayat"
                 isAllCaps = false
                 textSize = 12f
-                setTextColor(android.graphics.Color.parseColor("#2E7D32"))
+                setTextColor(requireContext().getColor(R.color.mango_green))
                 strokeColor = android.content.res.ColorStateList.valueOf(
-                    android.graphics.Color.parseColor("#C8D8C4")
+                    requireContext().getColor(R.color.mango_card_border)
                 )
                 setOnClickListener {
                     AlertDialog.Builder(requireContext())
