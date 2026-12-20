@@ -7,4 +7,12 @@
     <color name="teal_700">#FF018786</color>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <!-- Palet warna MangoCheck berdasarkan desain Figma -->
+    <color name="mango_background">#FAF9F2</color>
+    <color name="mango_green">#2E7D32</color>
+    <color name="mango_dark_green">#1B2E0F</color>
+    <color name="mango_olive">#556B2F</color>
+    <color name="mango_light_green">#E8F5E9</color>
+    <color name="mango_card_border">#E6E8E0</color>
 </resources>
