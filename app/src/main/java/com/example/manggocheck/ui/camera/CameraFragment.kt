@@ -1,6 +1,5 @@
 package com.example.manggocheck.ui.camera
 
-import android.content.res.ColorStateList
 import android.graphics.BitmapFactory
 import android.net.Uri
 import android.os.Bundle
@@ -104,7 +103,7 @@ class CameraFragment : Fragment() {
         binding.imagePreview.setImageURI(uri)
         binding.imagePreview.visibility = View.VISIBLE
         binding.emptyPreviewContent.visibility = View.GONE
-        binding.textImageStatusLabel.text = "Mengidentifikasi gambar..."
+        binding.textImageStatusLabel.text = message
         binding.textImageStatus.visibility = View.VISIBLE
         binding.cardInitialInfo.visibility = View.GONE
         binding.cardScanResult.visibility = View.GONE
