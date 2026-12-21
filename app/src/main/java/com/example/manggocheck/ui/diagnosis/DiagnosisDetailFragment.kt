@@ -4,6 +4,9 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.net.Uri
+import android.widget.ImageView
+import java.io.File
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.fragment.app.Fragment
@@ -30,6 +33,15 @@ class DiagnosisDetailFragment : Fragment() {
 
         val record = currentHistoryId?.let { historyId ->
             DiagnosisHistoryStore.get(requireContext(), historyId)
+        }
+
+        val imageView = view.findViewById<ImageView>(R.id.image_diagnosis_record)
+        val imageFile = record?.imagePath?.let(::File)
+        if (imageFile != null && imageFile.exists()) {
+            imageView.setImageURI(Uri.fromFile(imageFile))
+            imageView.visibility = View.VISIBLE
+        } else {
+            imageView.visibility = View.GONE
         }
 
         val diseaseNames = record?.diseaseNames
@@ -135,9 +147,17 @@ class DiagnosisDetailFragment : Fragment() {
     }
 
     private fun navigateToSymptomSelection() {
+        val imagePath = currentHistoryId?.let { id ->
+            DiagnosisHistoryStore.get(requireContext(), id)?.imagePath
+        }
+        val args = Bundle().apply {
+            if (!imagePath.isNullOrBlank() && File(imagePath).exists()) {
+                putString("scanImageUri", Uri.fromFile(File(imagePath)).toString())
+            }
+        }
         findNavController().navigate(
             R.id.navigation_diagnosis_input,
-            null,
+            args,
             NavOptions.Builder()
                 .setPopUpTo(R.id.navigation_home, false)
                 .setLaunchSingleTop(true)
