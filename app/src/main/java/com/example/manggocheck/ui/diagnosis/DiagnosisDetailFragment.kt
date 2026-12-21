@@ -36,12 +36,15 @@ class DiagnosisDetailFragment : Fragment() {
         }
 
         val imageView = view.findViewById<ImageView>(R.id.image_diagnosis_record)
+        val imagePlaceholder = view.findViewById<TextView>(R.id.text_scan_placeholder)
         val imageFile = record?.imagePath?.let(::File)
         if (imageFile != null && imageFile.exists()) {
             imageView.setImageURI(Uri.fromFile(imageFile))
             imageView.visibility = View.VISIBLE
+            imagePlaceholder.visibility = View.GONE
         } else {
             imageView.visibility = View.GONE
+            imagePlaceholder.visibility = View.VISIBLE
         }
 
         val diseaseNames = record?.diseaseNames
