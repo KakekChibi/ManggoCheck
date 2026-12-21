@@ -20,6 +20,7 @@ class CameraFragment : Fragment() {
     private var _binding: FragmentCameraBinding? = null
     private val binding get() = _binding!!
     private var cameraImageUri: Uri? = null
+    private var selectedImageUri: Uri? = null
     private var classifierHelper: ImageClassifierHelper? = null
     private val inferenceExecutor = Executors.newSingleThreadExecutor()
 
@@ -61,13 +62,17 @@ class CameraFragment : Fragment() {
         }
         binding.buttonTakePhotoAgain.setOnClickListener { openCamera() }
         binding.buttonOpenDiagnosis.setOnClickListener {
-            findNavController().navigate(R.id.action_camera_to_diagnosis)
+            val args = Bundle().apply {
+                selectedImageUri?.let { putString("scanImageUri", it.toString()) }
+            }
+            findNavController().navigate(R.id.action_camera_to_diagnosis, args)
         }
 
         showInitialState()
     }
 
     private fun showInitialState() {
+        selectedImageUri = null
         _binding?.let { current ->
             current.textCameraTitle.visibility = View.VISIBLE
             current.textCameraSubtitle.visibility = View.VISIBLE
@@ -102,6 +107,7 @@ class CameraFragment : Fragment() {
     }
 
     private fun displaySelectedImage(uri: Uri, message: String) {
+        selectedImageUri = uri
         binding.textCameraTitle.visibility = View.GONE
         binding.textCameraSubtitle.visibility = View.GONE
         binding.imagePreview.setImageURI(uri)
