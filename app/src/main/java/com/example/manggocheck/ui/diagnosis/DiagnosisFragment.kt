@@ -1,10 +1,12 @@
 package com.example.manggocheck.ui.diagnosis
 
 import android.graphics.Typeface
+import android.net.Uri
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
@@ -29,6 +31,16 @@ class DiagnosisFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+
+        val referenceCard = view.findViewById<MaterialCardView>(R.id.card_scan_reference)
+        val referenceImage = view.findViewById<ImageView>(R.id.image_scan_reference)
+        val scanImageUri = arguments?.getString("scanImageUri")
+        if (!scanImageUri.isNullOrBlank()) {
+            referenceImage.setImageURI(Uri.parse(scanImageUri))
+            referenceCard.visibility = View.VISIBLE
+        } else {
+            referenceCard.visibility = View.GONE
+        }
 
         val options = view.findViewById<LinearLayout>(R.id.layout_symptom_options)
         val countText = view.findViewById<TextView>(R.id.text_selection_count)
