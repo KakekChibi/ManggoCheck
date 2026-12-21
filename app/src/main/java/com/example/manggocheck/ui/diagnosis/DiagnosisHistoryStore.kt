@@ -3,6 +3,7 @@ package com.example.manggocheck.ui.diagnosis
 import android.content.Context
 import org.json.JSONArray
 import org.json.JSONObject
+import java.io.File
 import java.util.UUID
 
 data class DiagnosisHistoryRecord(
@@ -10,7 +11,8 @@ data class DiagnosisHistoryRecord(
     val timestamp: Long,
     val diseaseNames: List<String>,
     val diseaseDescriptions: List<String>,
-    val selectedSymptoms: List<String>
+    val selectedSymptoms: List<String>,
+    val imagePath: String? = null
 )
 
 object DiagnosisHistoryStore {
@@ -33,7 +35,8 @@ object DiagnosisHistoryStore {
                             timestamp = item.optLong("timestamp"),
                             diseaseNames = item.optJSONArray("diseaseNames").toStringList(),
                             diseaseDescriptions = item.optJSONArray("diseaseDescriptions").toStringList(),
-                            selectedSymptoms = item.optJSONArray("selectedSymptoms").toStringList()
+                            selectedSymptoms = item.optJSONArray("selectedSymptoms").toStringList(),
+                            imagePath = item.optString("imagePath").takeIf { it.isNotBlank() && it != "null" }
                         )
                     )
                 }
@@ -50,14 +53,16 @@ object DiagnosisHistoryStore {
         context: Context,
         diseaseNames: List<String>,
         diseaseDescriptions: List<String>,
-        selectedSymptoms: List<String>
+        selectedSymptoms: List<String>,
+        imagePath: String? = null
     ): String {
         val record = DiagnosisHistoryRecord(
             id = UUID.randomUUID().toString(),
             timestamp = System.currentTimeMillis(),
             diseaseNames = diseaseNames,
             diseaseDescriptions = diseaseDescriptions,
-            selectedSymptoms = selectedSymptoms
+            selectedSymptoms = selectedSymptoms,
+            imagePath = imagePath
         )
         val records = getAll(context).toMutableList()
         records.add(0, record)
@@ -66,7 +71,14 @@ object DiagnosisHistoryStore {
     }
 
     fun delete(context: Context, id: String) {
-        persist(context, getAll(context).filterNot { it.id == id })
+        val records = getAll(context)
+        val removed = records.firstOrNull { it.id == id }
+        val remaining = records.filterNot { it.id == id }
+        persist(context, remaining)
+        val imagePath = removed?.imagePath
+        if (!imagePath.isNullOrBlank() && remaining.none { it.imagePath == imagePath }) {
+            runCatching { File(imagePath).delete() }
+        }
     }
 
     private fun persist(context: Context, records: List<DiagnosisHistoryRecord>) {
@@ -79,6 +91,7 @@ object DiagnosisHistoryStore {
                     put("diseaseNames", record.diseaseNames.toJsonArray())
                     put("diseaseDescriptions", record.diseaseDescriptions.toJsonArray())
                     put("selectedSymptoms", record.selectedSymptoms.toJsonArray())
+                    put("imagePath", record.imagePath)
                 }
             )
         }
