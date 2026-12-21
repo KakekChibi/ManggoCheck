@@ -22,14 +22,50 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="5dp"
-        android:text="Pilih 4–5 gejala yang sesuai dengan kondisi tanaman mangga."
+        android:text="Cocokkan kondisi daun dengan foto hasil scan, lalu pilih 4–5 gejala yang sesuai."
         android:textColor="@color/mango_olive"
         android:textSize="14sp" />
 
     <com.google.android.material.card.MaterialCardView
+        android:id="@+id/card_scan_reference"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
+        android:layout_marginTop="12dp"
+        android:visibility="gone"
+        app:cardBackgroundColor="@color/white"
+        app:cardCornerRadius="14dp"
+        app:cardElevation="0dp"
+        app:strokeColor="@color/mango_card_border"
+        app:strokeWidth="1dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="10dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Foto daun yang sedang diperiksa"
+                android:textColor="@color/mango_dark_green"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <ImageView
+                android:id="@+id/image_scan_reference"
+                android:layout_width="match_parent"
+                android:layout_height="150dp"
+                android:layout_marginTop="8dp"
+                android:contentDescription="Foto daun mangga hasil scan"
+                android:scaleType="centerCrop" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
         app:cardBackgroundColor="@color/mango_light_green"
         app:cardCornerRadius="12dp"
         app:cardElevation="0dp"
