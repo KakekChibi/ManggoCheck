@@ -59,6 +59,10 @@
         android:name="com.example.manggocheck.ui.diagnosis.DiagnosisFragment"
         android:label="Pilih Gejala"
         tools:layout="@layout/fragment_diagnosis">
+        <argument
+            android:name="scanImageUri"
+            app:argType="string"
+            app:nullable="true" />
         <action
             android:id="@+id/action_diagnosis_input_to_diagnosis_detail"
             app:destination="@id/navigation_diagnosis_detail" />
