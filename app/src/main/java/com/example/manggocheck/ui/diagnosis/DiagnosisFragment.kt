@@ -2,6 +2,8 @@ package com.example.manggocheck.ui.diagnosis
 
 import android.graphics.Typeface
 import android.net.Uri
+import java.io.File
+import java.io.FileOutputStream
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -131,6 +133,7 @@ class DiagnosisFragment : Fragment() {
         }
 
         runButton.setOnClickListener {
+            val persistentImagePath = persistScanImage(scanImageUri)
             val result = ForwardChainingEngine.diagnose(selectedCodes)
             val diseaseNames = result.candidates.map { it.disease.name }
             val diseaseDescriptions = result.candidates.map { it.disease.description }
@@ -140,7 +143,8 @@ class DiagnosisFragment : Fragment() {
                 requireContext(),
                 diseaseNames,
                 diseaseDescriptions,
-                selectedSymptoms
+                selectedSymptoms,
+                persistentImagePath
             )
 
             val args = Bundle().apply {
@@ -161,6 +165,23 @@ class DiagnosisFragment : Fragment() {
         }
 
         refresh()
+    }
+
+    private fun persistScanImage(uriString: String?): String? {
+        if (uriString.isNullOrBlank()) return null
+        return try {
+            val sourceUri = Uri.parse(uriString)
+            val sourceFile = if (sourceUri.scheme == "file") sourceUri.path?.let(::File) else null
+            if (sourceFile != null && sourceFile.canonicalPath.startsWith(requireContext().filesDir.canonicalPath + File.separator)) {
+                return sourceFile.absolutePath.takeIf { sourceFile.exists() }
+            }
+            val input = requireContext().contentResolver.openInputStream(sourceUri) ?: return null
+            val destination = File(requireContext().filesDir, "diagnosis_scan_${System.currentTimeMillis()}.jpg")
+            input.use { stream -> FileOutputStream(destination).use { output -> stream.copyTo(output) } }
+            destination.absolutePath
+        } catch (_: Exception) {
+            null
+        }
     }
 
     override fun onDestroyView() {
