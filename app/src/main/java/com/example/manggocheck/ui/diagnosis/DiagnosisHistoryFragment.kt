@@ -5,6 +5,9 @@ import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ImageView
+import android.net.Uri
+import java.io.File
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
@@ -71,17 +74,24 @@ class DiagnosisHistoryFragment : Fragment() {
                 gravity = Gravity.CENTER_VERTICAL
             }
 
-            // Placeholder gambar agar foto hasil pemeriksaan dapat ditambahkan kemudian.
-            val thumbnail = TextView(requireContext()).apply {
-                layoutParams = LinearLayout.LayoutParams(dp(64), dp(64))
-                gravity = Gravity.CENTER
-                text = "🌿"
-                textSize = 25f
-                setTextColor(requireContext().getColor(R.color.mango_olive))
+            val thumbnail = ImageView(requireContext()).apply {
+                layoutParams = LinearLayout.LayoutParams(dp(76), dp(76))
+                scaleType = ImageView.ScaleType.CENTER_CROP
                 background = android.graphics.drawable.GradientDrawable().apply {
                     setColor(requireContext().getColor(R.color.mango_light_green))
                     cornerRadius = dp(12).toFloat()
                 }
+                clipToOutline = true
+                val imageFile = record.imagePath?.let(::File)
+                if (imageFile != null && imageFile.exists()) {
+                    setImageURI(Uri.fromFile(imageFile))
+                } else {
+                    setImageResource(R.drawable.ic_launcher_foreground)
+                    imageTintList = android.content.res.ColorStateList.valueOf(
+                        requireContext().getColor(R.color.mango_olive)
+                    )
+                }
+                contentDescription = "Foto pemeriksaan"
             }
             topRow.addView(thumbnail)
 
