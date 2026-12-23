@@ -7,7 +7,7 @@
     android:orientation="vertical"
     android:paddingStart="18dp"
     android:paddingEnd="18dp"
-    android:paddingTop="18dp"
+    android:paddingTop="10dp"
     android:paddingBottom="12dp">
 
     <TextView
@@ -30,7 +30,7 @@
         android:id="@+id/card_scan_reference"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
+        android:layout_marginTop="8dp"
         android:visibility="gone"
         app:cardBackgroundColor="@color/white"
         app:cardCornerRadius="14dp"
@@ -55,7 +55,7 @@
             <ImageView
                 android:id="@+id/image_scan_reference"
                 android:layout_width="match_parent"
-                android:layout_height="150dp"
+                android:layout_height="110dp"
                 android:layout_marginTop="8dp"
                 android:contentDescription="Foto daun mangga hasil scan"
                 android:scaleType="centerCrop" />
@@ -65,7 +65,7 @@
     <com.google.android.material.card.MaterialCardView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
+        android:layout_marginTop="8dp"
         app:cardBackgroundColor="@color/mango_light_green"
         app:cardCornerRadius="12dp"
         app:cardElevation="0dp"
@@ -89,7 +89,7 @@
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_marginTop="6dp"
+        android:layout_marginTop="4dp"
         android:layout_weight="1"
         android:clipToPadding="false"
         android:fillViewport="true"
@@ -107,7 +107,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="4dp"
-        android:layout_marginBottom="8dp"
+        android:layout_marginBottom="4dp"
         android:text="Pilih minimal 4 gejala untuk melanjutkan."
         android:textColor="@color/mango_olive"
         android:textSize="12sp" />
