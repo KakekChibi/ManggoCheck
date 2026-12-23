@@ -3,7 +3,11 @@ package com.example.manggocheck.ui.diagnosis
 data class MangoSymptom(val code: String, val name: String, val description: String)
 data class MangoDisease(val code: String, val name: String, val description: String)
 data class DiagnosisRule(val code: String, val symptomCodes: Set<String>, val diseaseCode: String)
-data class DiseaseScore(val disease: MangoDisease, val matchedRules: List<DiagnosisRule>)
+data class DiseaseScore(
+    val disease: MangoDisease,
+    val matchedRules: List<DiagnosisRule>,
+    val matchedSymptomCodes: List<String>
+)
 data class DiagnosisResult(val candidates: List<DiseaseScore>, val selectedSymptomCodes: List<String>, val selectedSymptoms: List<MangoSymptom>)
 
 object ExpertSystemData {
@@ -60,38 +64,55 @@ object ExpertSystemData {
         MangoSymptom("G42","Lapisan hitam dapat terhapus ketika digosok","Lapisan hitam pada permukaan daun dapat terangkat atau berkurang ketika digosok secara perlahan."),
         MangoSymptom("G43","Permukaan daun tertutup lapisan tebal","Lapisan hitam yang terbentuk cukup tebal sehingga menutupi sebagian permukaan hijau daun.")
     )
+    // Satu aturan mewakili kumpulan gejala karakteristik untuk setiap penyakit.
+    // Diagnosis terpenuhi jika minimal tiga gejala dari kumpulan penyakit dipilih.
+    const val MIN_MATCHED_SYMPTOMS = 3
+
     val rules = listOf(
-        DiagnosisRule("R01", setOf("G01","G03","G05"), "P01"),
-        DiagnosisRule("R02", setOf("G02","G04","G06"), "P01"),
-        DiagnosisRule("R03", setOf("G03","G04","G07"), "P01"),
-        DiagnosisRule("R04", setOf("G08","G10","G11"), "P02"),
-        DiagnosisRule("R05", setOf("G09","G12","G13"), "P02"),
-        DiagnosisRule("R06", setOf("G10","G13","G14"), "P02"),
-        DiagnosisRule("R07", setOf("G15","G17","G20"), "P03"),
-        DiagnosisRule("R08", setOf("G18","G19","G20"), "P03"),
-        DiagnosisRule("R09", setOf("G16","G17","G21"), "P03"),
-        DiagnosisRule("R10", setOf("G22","G23","G24"), "P04"),
-        DiagnosisRule("R11", setOf("G23","G25","G26"), "P04"),
-        DiagnosisRule("R12", setOf("G24","G27","G28"), "P04"),
-        DiagnosisRule("R13", setOf("G29","G30","G32"), "P05"),
-        DiagnosisRule("R14", setOf("G31","G33","G35"), "P05"),
-        DiagnosisRule("R15", setOf("G32","G34","G36"), "P05"),
-        DiagnosisRule("R16", setOf("G37","G41","G42"), "P06"),
-        DiagnosisRule("R17", setOf("G38","G40","G43"), "P06"),
-        DiagnosisRule("R18", setOf("G39","G41","G43"), "P06")
+        DiagnosisRule("R01", setOf("G01", "G02", "G03", "G04", "G05", "G06", "G07"), "P01"),
+        DiagnosisRule("R02", setOf("G08", "G09", "G10", "G11", "G12", "G13", "G14"), "P02"),
+        DiagnosisRule("R03", setOf("G15", "G16", "G17", "G18", "G19", "G20", "G21"), "P03"),
+        DiagnosisRule("R04", setOf("G22", "G23", "G24", "G25", "G26", "G27", "G28"), "P04"),
+        DiagnosisRule("R05", setOf("G29", "G30", "G31", "G32", "G33", "G34", "G35", "G36"), "P05"),
+        DiagnosisRule("R06", setOf("G37", "G38", "G39", "G40", "G41", "G42", "G43"), "P06")
     )
 }
 
 object ForwardChainingEngine {
     fun diagnose(selectedCodes: Set<String>): DiagnosisResult {
         val selectedSymptoms = ExpertSystemData.symptoms.filter { it.code in selectedCodes }
-        val matchedRules = ExpertSystemData.rules.filter { selectedCodes.containsAll(it.symptomCodes) }
-        val scores = ExpertSystemData.diseases.mapNotNull { disease ->
-            val rulesForDisease = matchedRules.filter { it.diseaseCode == disease.code }
-            if (rulesForDisease.isEmpty()) null else DiseaseScore(disease, rulesForDisease)
+        val validSelectedCodes = selectedSymptoms.map { it.code }.toSet()
+
+        // Fakta awal adalah gejala yang dipilih pengguna. Setiap aturan diperiksa
+        // untuk menghitung berapa fakta yang cocok dengan penyakit terkait.
+        val scores = ExpertSystemData.rules.mapNotNull { rule ->
+            val matchedCodes = rule.symptomCodes.intersect(validSelectedCodes).sorted()
+            if (matchedCodes.size < ExpertSystemData.MIN_MATCHED_SYMPTOMS) {
+                null
+            } else {
+                val disease = ExpertSystemData.diseases.firstOrNull {
+                    it.code == rule.diseaseCode
+                } ?: return@mapNotNull null
+
+                DiseaseScore(
+                    disease = disease,
+                    matchedRules = listOf(rule),
+                    matchedSymptomCodes = matchedCodes
+                )
+            }
         }
-        val highest = scores.maxOfOrNull { it.matchedRules.size } ?: 0
-        val winners = scores.filter { it.matchedRules.size == highest }.sortedBy { it.disease.code }
-        return DiagnosisResult(winners, selectedSymptoms.map { it.code }, selectedSymptoms)
+
+        // Kandidat dengan jumlah gejala cocok terbanyak dipilih.
+        // Jika jumlahnya sama, semua kandidat dengan nilai tertinggi ditampilkan.
+        val highestMatchCount = scores.maxOfOrNull { it.matchedSymptomCodes.size } ?: 0
+        val winners = scores
+            .filter { it.matchedSymptomCodes.size == highestMatchCount }
+            .sortedBy { it.disease.code }
+
+        return DiagnosisResult(
+            candidates = winners,
+            selectedSymptomCodes = selectedSymptoms.map { it.code },
+            selectedSymptoms = selectedSymptoms
+        )
     }
 }
