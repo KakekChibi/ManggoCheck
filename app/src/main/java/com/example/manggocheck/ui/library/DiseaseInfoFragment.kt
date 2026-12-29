@@ -6,6 +6,7 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
+import com.example.manggocheck.R
 import com.example.manggocheck.databinding.FragmentDiseaseInfoBinding
 
 class DiseaseInfoFragment : Fragment() {
@@ -15,6 +16,7 @@ class DiseaseInfoFragment : Fragment() {
 
     private data class DiseaseInfo(
         val title: String,
+        val imageRes: Int,
         val explanation: String,
         val treatments: List<String>
     )
@@ -22,6 +24,7 @@ class DiseaseInfoFragment : Fragment() {
     private val diseaseInformation = mapOf(
         "Antraknosa" to DiseaseInfo(
             title = "Antraknosa (Anthracnose)",
+            imageRes = R.drawable.img_antraknosa,
             explanation = """Antraknosa merupakan penyakit tanaman mangga yang disebabkan oleh infeksi jamur. Penyakit ini dapat menyerang berbagai bagian tanaman, seperti daun, ranting muda, bunga, dan buah. Infeksi umumnya berkembang lebih cepat pada kondisi lingkungan dengan kelembapan tinggi dan curah hujan yang sering.
 
 Pada daun, penyakit ini ditandai dengan munculnya bercak cokelat hingga kehitaman yang bentuknya tidak beraturan. Bercak dapat berkembang dan menyatu sehingga menyebabkan jaringan daun mengering dan mengalami kerusakan.""",
@@ -35,6 +38,7 @@ Pada daun, penyakit ini ditandai dengan munculnya bercak cokelat hingga kehitama
         ),
         "Kudis (Scab)" to DiseaseInfo(
             title = "Kudis (Mango Scab)",
+            imageRes = R.drawable.img_kudis,
             explanation = """Kudis merupakan penyakit tanaman mangga yang menyerang daun, ranting, bunga, dan buah. Penyakit ini umumnya menyerang jaringan tanaman yang masih muda. Infeksi menyebabkan terbentuknya bercak kecil berwarna cokelat hingga keabu-abuan yang dapat berkembang menjadi jaringan kasar atau menyerupai keropeng.
 
 Pada daun, penyakit kudis dapat menyebabkan perubahan bentuk, permukaan daun menjadi tidak rata, serta munculnya lubang akibat jaringan yang mengalami kerusakan. Kondisi lingkungan yang lembap dan adanya air pada permukaan tanaman dapat mendukung perkembangan penyakit.""",
@@ -48,6 +52,7 @@ Pada daun, penyakit kudis dapat menyebabkan perubahan bentuk, permukaan daun men
         ),
         "Diplodia" to DiseaseInfo(
             title = "Diplodia (Dieback)",
+            imageRes = R.drawable.img_diplodia,
             explanation = """Diplodia atau dieback merupakan penyakit yang menyerang jaringan ranting, cabang, dan batang tanaman mangga. Penyakit ini menyebabkan jaringan tanaman mengalami kerusakan dan pengeringan yang dimulai dari bagian ujung ranting, kemudian dapat meluas ke bagian bawah.
 
 Pada kondisi serangan berat, daun pada cabang yang terinfeksi akan mengering dan gugur. Kulit batang atau ranting dapat mengalami perubahan warna menjadi cokelat kehitaman, retakan, serta mengeluarkan getah. Apabila tidak ditangani, kerusakan dapat menyebabkan kematian cabang secara bertahap.""",
@@ -62,6 +67,7 @@ Pada kondisi serangan berat, daun pada cabang yang terinfeksi akan mengering dan
         ),
         "Embun Tepung (Powdery Mildew)" to DiseaseInfo(
             title = "Embun Tepung (Powdery Mildew)",
+            imageRes = R.drawable.img_embun_tepung,
             explanation = """Embun tepung merupakan penyakit yang ditandai dengan munculnya lapisan putih menyerupai tepung pada permukaan daun, bunga, dan buah muda tanaman mangga. Lapisan tersebut merupakan pertumbuhan jamur pada jaringan tanaman.
 
 Penyakit ini dapat menyerang daun muda sehingga menyebabkan perubahan bentuk dan warna daun. Pada serangan yang lebih berat, jaringan daun dapat berubah menjadi kecokelatan, mengering, dan akhirnya gugur. Penyakit ini juga dapat mengganggu perkembangan bunga dan pembentukan buah.""",
@@ -75,6 +81,7 @@ Penyakit ini dapat menyerang daun muda sehingga menyebabkan perubahan bentuk dan
         ),
         "Bercak Daun (Leaf Spot)" to DiseaseInfo(
             title = "Bercak Daun (Leaf Spot)",
+            imageRes = R.drawable.img_bercak_daun,
             explanation = """Bercak daun merupakan penyakit yang ditandai dengan munculnya bercak pada permukaan daun mangga. Bercak dapat berbentuk bulat, lonjong, atau bersudut dengan warna cokelat hingga kehitaman.
 
 Pada beberapa kasus, bagian tengah bercak terlihat lebih terang atau keabu-abuan, sedangkan bagian tepinya tampak lebih gelap. Apabila infeksi berkembang, bercak dapat menyebar dan bergabung sehingga menyebabkan sebagian jaringan daun mengering. Serangan berat dapat menyebabkan daun gugur sebelum waktunya.""",
@@ -89,6 +96,7 @@ Pada beberapa kasus, bagian tengah bercak terlihat lebih terang atau keabu-abuan
         ),
         "Sooty Mold" to DiseaseInfo(
             title = "Sooty Mold (Jamur Jelaga)",
+            imageRes = R.drawable.img_sooty_mold,
             explanation = """Sooty mold atau jamur jelaga merupakan pertumbuhan jamur berwarna hitam pada permukaan daun, ranting, dan bagian tanaman lainnya. Berbeda dengan beberapa penyakit jamur lainnya, jamur jelaga umumnya tumbuh pada cairan embun madu yang dikeluarkan oleh serangga pengisap, bukan dengan menginfeksi jaringan daun secara langsung.
 
 Lapisan hitam tersebut dapat menutupi permukaan daun sehingga mengurangi penerimaan cahaya matahari dan mengganggu proses fotosintesis. Pada serangan berat, permukaan daun dapat tertutup lapisan hitam yang cukup tebal.""",
@@ -127,6 +135,7 @@ Lapisan hitam tersebut dapat menutupi permukaan daun sehingga mengurangi penerim
         }
 
         binding.textDiseaseTitle.text = info.title
+        binding.imageDisease.setImageResource(info.imageRes)
         binding.textDiseaseExplanation.text = info.explanation
         binding.textDiseaseTreatments.text = info.treatments.mapIndexed { index, treatment ->
             "• $treatment"
