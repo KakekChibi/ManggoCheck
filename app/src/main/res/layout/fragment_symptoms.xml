@@ -55,14 +55,13 @@
                 android:orientation="horizontal"
                 android:padding="10dp">
 
-                <TextView
+                <ImageView
                     android:layout_width="76dp"
                     android:layout_height="76dp"
                     android:background="@drawable/bg_disease_thumbnail"
                     android:contentDescription="Ilustrasi penyakit antraknosa"
-                    android:gravity="center"
-                    android:text="🍃"
-                    android:textSize="34sp" />
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/img_antraknosa" />
 
                 <LinearLayout
                     android:layout_width="0dp"
@@ -113,14 +112,13 @@
                 android:orientation="horizontal"
                 android:padding="10dp">
 
-                <TextView
+                <ImageView
                     android:layout_width="76dp"
                     android:layout_height="76dp"
                     android:background="@drawable/bg_disease_thumbnail"
                     android:contentDescription="Ilustrasi penyakit kudis"
-                    android:gravity="center"
-                    android:text="🌿"
-                    android:textSize="34sp" />
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/img_kudis" />
 
                 <LinearLayout
                     android:layout_width="0dp"
@@ -171,14 +169,13 @@
                 android:orientation="horizontal"
                 android:padding="10dp">
 
-                <TextView
+                <ImageView
                     android:layout_width="76dp"
                     android:layout_height="76dp"
                     android:background="@drawable/bg_disease_thumbnail"
                     android:contentDescription="Ilustrasi penyakit diplodia"
-                    android:gravity="center"
-                    android:text="🌳"
-                    android:textSize="34sp" />
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/img_diplodia" />
 
                 <LinearLayout
                     android:layout_width="0dp"
@@ -229,14 +226,13 @@
                 android:orientation="horizontal"
                 android:padding="10dp">
 
-                <TextView
+                <ImageView
                     android:layout_width="76dp"
                     android:layout_height="76dp"
                     android:background="@drawable/bg_disease_thumbnail"
                     android:contentDescription="Ilustrasi penyakit embun tepung"
-                    android:gravity="center"
-                    android:text="🍂"
-                    android:textSize="34sp" />
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/img_embun_tepung" />
 
                 <LinearLayout
                     android:layout_width="0dp"
@@ -287,14 +283,13 @@
                 android:orientation="horizontal"
                 android:padding="10dp">
 
-                <TextView
+                <ImageView
                     android:layout_width="76dp"
                     android:layout_height="76dp"
                     android:background="@drawable/bg_disease_thumbnail"
                     android:contentDescription="Ilustrasi penyakit bercak daun"
-                    android:gravity="center"
-                    android:text="🍀"
-                    android:textSize="34sp" />
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/img_bercak_daun" />
 
                 <LinearLayout
                     android:layout_width="0dp"
@@ -345,14 +340,13 @@
                 android:orientation="horizontal"
                 android:padding="10dp">
 
-                <TextView
+                <ImageView
                     android:layout_width="76dp"
                     android:layout_height="76dp"
                     android:background="@drawable/bg_disease_thumbnail"
                     android:contentDescription="Ilustrasi penyakit sooty mold"
-                    android:gravity="center"
-                    android:text="🌱"
-                    android:textSize="34sp" />
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/img_sooty_mold" />
 
                 <LinearLayout
                     android:layout_width="0dp"
