@@ -70,15 +70,20 @@ class DiagnosisFragment : Fragment() {
             options.addView(heading)
         }
 
+        val leafSymptoms = ExpertSystemData.symptoms.filter { symptom ->
+            val number = symptom.code.removePrefix("G").toInt()
+            number !in 15..21
+        }
+        val branchAndStemSymptoms = ExpertSystemData.symptoms.filter { symptom ->
+            val number = symptom.code.removePrefix("G").toInt()
+            number in 15..21
+        }
+
         addSectionHeader("Kondisi Daun")
 
-        ExpertSystemData.symptoms.forEach { symptom ->
-            val number = symptom.code.removePrefix("G").toInt()
-            if (number == 15) {
+        (leafSymptoms + branchAndStemSymptoms).forEachIndexed { index, symptom ->
+            if (index == leafSymptoms.size) {
                 addSectionHeader("Kondisi Ranting dan Batang")
-            }
-            if (number == 22) {
-                addSectionHeader("Kondisi Daun")
             }
 
             val checkbox = MaterialCheckBox(requireContext()).apply {
